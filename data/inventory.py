@@ -15,37 +15,47 @@ class InventoryManager:
         self.inventario_actual = self._cargar_inventario()
         self.categorias_productos = {
             "Proteinas": [
-                "espinazo_cerdo", "pechuga_pollo", "muslo_pollo", "alitas_pollo",
-                "menudencias_pollo", "carne_mechar", "bistec_res", "filete_pescado",
-                "atun", "huevo", "jamon", "carne_molida", "chicharron",
-                "salchichas", "salchicha", "higado_res", "pezuña_res",
-                "chuleta_cerdo", "chorizo", "tocineta",
-                "empanadas_carne", "carimañolas",
+                "carne_res", "higado_res", "carne_molida", "carne_mechar",
+                "pechuga_pollo", "pollo_desmechado", "muslo_pollo", "alitas_pollo",
+                "carne_cerdo", "costilla_cerdo", "tocino", "salchichas",
+                "chorizo", "huevo",
             ],
             "Lacteos": [
-                "queso_fresco", "queso_parmesano", "mantequilla",
-                "leche", "crema_leche", "yogurt_griego",
+                "yogurt_griego", "queso_mozzarella", "queso_mozzarella_ensalada",
+                "queso_parmesano", "leche", "mantequilla", "crema_leche",
             ],
             "Vegetales": [
                 "tomate", "cebolla", "cebolla_larga", "lechuga", "zanahoria",
-                "espinaca", "champiñones", "aji", "cilantro", "ajo",
-                "pepino", "zapallo", "arvejas",
+                "pimenton", "calabacin", "zucchini", "repollo", "apio", "ajo",
+                "cilantro", "albahaca", "jengibre",
             ],
-            "Frutas": ["aguacate", "banano", "fresas", "limon"],
+            "Frutas": [
+                "aguacate", "banano", "pina", "papaya", "manzana",
+                "uva", "mango", "limon",
+            ],
             "Granos y Cereales": [
-                "arroz", "lentejas", "frijol_negro", "frijol_rojo", "avena",
-                "pan_integral", "arepa", "tortilla_harina", "cereal", "harina",
-                "pasta", "pan_hamburguesa", "granola", "mermelada",
+                "arroz", "pasta_larga", "pasta_corta", "lasagna_pasta",
+                "arepa", "pan_tajado", "tortilla_grande",
+                "pan_hamburguesa", "pan_perro", "waffles", "pandebonos",
+                "masa_empanadas",
             ],
             "Tuberculos": [
-                "papa", "papa_francesa", "yuca", "platano_verde",
-                "platano_maduro", "mazorca",
+                "papa_pastusa", "papa_criolla", "papa_francesa",
+                "platano_maduro", "platano_verde", "ripio_papa",
             ],
             "Condimentos": [
-                "sal", "azucar", "comino", "canela", "oregano", "miel",
-                "chocolate_polvo", "salsa_bbq",
+                "sal", "pimienta", "comino", "paprika", "oregano",
+                "tomillo", "color", "ajo_polvo", "bicarbonato",
+                "cafe", "chocolate_pastilla", "milo",
+                "pasta_tomate", "mayonesa", "mostaza", "salsa_bbq",
+                "salsa_soya", "salsa_cesar", "miel", "vinagre_blanco",
+                "vinagre_balsamico",
             ],
-            "Aceites": ["aceite", "aceite_oliva"],
+            "Aceites": ["aceite_vegetal", "aceite_oliva"],
+            "Pan y Reposteria": [
+                "crutones", "miga_pan",
+            ],
+
         }
 
     def get_ingredientes_perecederos(self):

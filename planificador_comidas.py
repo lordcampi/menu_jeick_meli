@@ -10,22 +10,25 @@ from utils.nutrition import NutritionCalculator
 from utils.precios import GestorPrecios
 
 st.set_page_config(
-    page_title="Planificador de Comidas | Julian y Annmar",
+    page_title="Planificador de Comidas | Jeick y Melis",
     page_icon="🥗",
     layout="wide"
 )
 
-PERSONA1 = "Julian"
-PERSONA2 = "Annmar"
-PESO1 = 80
-PESO2 = 58
-PESO_OBJETIVO2 = 50
-ALTURA1 = 1.80
-ALTURA2 = 1.60
+PERSONA1 = "Jeick"
+PERSONA2 = "Melis"
+PESO1 = 70
+PESO2 = 65
+PESO_OBJETIVO1 = 80
+PESO_OBJETIVO2 = 60
+ALTURA1 = 1.75
+ALTURA2 = 1.65
 
 calc = NutritionCalculator(
-    PERSONA1, PESO1, ALTURA1, "mantener",
-    PERSONA2, PESO2, ALTURA2, "bajar_peso", PESO_OBJETIVO2
+    PERSONA1, PESO1, ALTURA1, "subir_peso",
+    PERSONA2, PESO2, ALTURA2, "bajar_peso",
+    persona2_peso_objetivo=PESO_OBJETIVO2,
+    persona1_peso_objetivo=PESO_OBJETIVO1,
 )
 metas = calc.get_metas_personalizadas()
 
@@ -88,7 +91,7 @@ with st.sidebar:
     st.markdown("---")
     st.markdown(f"### 👤 {PERSONA1}")
     st.write(f"Altura: {ALTURA1} m | Peso: {PESO1} kg")
-    st.write(f"Objetivo: Mantener {PESO1} kg")
+    st.write(f"Objetivo: Subir a {PESO_OBJETIVO1} kg")
     st.write(f"Meta: {metas['persona1']['calorias_mantencion']} kcal/dia")
     st.markdown(f"### 👤 {PERSONA2}")
     st.write(f"Altura: {ALTURA2} m | Peso: {PESO2} kg")
@@ -388,7 +391,7 @@ with tab3:
         for rec in analisis['recomendaciones']:
             st.write(rec)
         st.info(f"""
-        **{PERSONA1}** ({ALTURA1} m, {PESO1} kg): mantener peso — {metas['persona1']['calorias_mantencion']} kcal/dia
+        **{PERSONA1}** ({ALTURA1} m, {PESO1} kg → {PESO_OBJETIVO1} kg): subir peso — {metas['persona1']['calorias_mantencion']} kcal/dia
         **{PERSONA2}** ({ALTURA2} m, {PESO2} kg → {PESO_OBJETIVO2} kg): bajar peso — {metas['persona2']['calorias_mantencion']} kcal/dia
         - Beber 2-3 litros de agua al dia
         - Realizar 30 min de actividad fisica
@@ -441,10 +444,10 @@ with tab5:
     st.write("Divide las proteinas en bolsas etiquetadas con el dia y comida.")
 
     PROTEINAS = [
-        'espinazo_cerdo', 'pechuga_pollo', 'muslo_pollo', 'alitas_pollo', 'menudencias_pollo',
-        'carne_mechar', 'bistec_res', 'filete_pescado', 'carne_molida', 'chicharron',
-        'jamon', 'atun', 'huevo', 'salchichas', 'salchicha', 'higado_res',
-        'pezuña_res', 'chuleta_cerdo', 'chorizo', 'tocineta',
+        'carne_res', 'higado_res', 'carne_molida', 'carne_mechar',
+        'pechuga_pollo', 'pollo_desmechado', 'muslo_pollo', 'alitas_pollo',
+        'carne_cerdo', 'costilla_cerdo', 'tocino', 'salchichas',
+        'chorizo', 'huevo',
     ]
 
     proteinas_por_dia = {}

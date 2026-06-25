@@ -10,12 +10,14 @@ class NutritionCalculator:
         persona2_altura,
         persona2_objetivo,
         persona2_peso_objetivo=None,
+        persona1_peso_objetivo=None,
     ):
         self.persona1 = {
             "nombre": persona1_nombre,
             "peso": persona1_peso,
             "altura": persona1_altura,
             "objetivo": persona1_objetivo,
+            "peso_objetivo": persona1_peso_objetivo or persona1_peso,
         }
         self.persona2 = {
             "nombre": persona2_nombre,
@@ -24,7 +26,9 @@ class NutritionCalculator:
             "objetivo": persona2_objetivo,
             "peso_objetivo": persona2_peso_objetivo or persona2_peso,
         }
-        self.p1_calorias_mantencion = self._calcular_calorias_mantencion(persona1_peso, "hombre")
+        # Para subir de peso, usar el peso objetivo como base de calculo
+        p1_base = persona1_peso_objetivo if persona1_objetivo == "subir_peso" else persona1_peso
+        self.p1_calorias_mantencion = self._calcular_calorias_mantencion(p1_base, "hombre")
         self.p2_calorias_mantencion = self._calcular_calorias_mantencion(
             persona2_peso_objetivo or persona2_peso, "mujer"
         )

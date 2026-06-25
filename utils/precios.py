@@ -21,35 +21,44 @@ CACHE_HOURS = 24
 
 def obtener_precios_respaldo() -> Dict[str, float]:
     return {
-        "espinazo_cerdo": 9000, "pechuga_pollo": 18500, "muslo_pollo": 14000,
-        "alitas_pollo": 12000, "menudencias_pollo": 6000,
-        "carne_mechar": 22000, "bistec_res": 24000, "filete_pescado": 26000,
-        "atun": 5000, "huevo": 550, "jamon": 15000, "carne_molida": 16000,
-        "chicharron": 18000, "salchichas": 12000, "salchicha": 8000,
-        "higado_res": 8000, "pezuña_res": 10000, "chuleta_cerdo": 18000,
-        "chorizo": 3500, "tocineta": 16000,
-        "empanadas_carne": 2500, "carimañolas": 3000,
-        "queso_fresco": 10000, "queso_parmesano": 15000,
-        "mantequilla": 16000, "leche": 3200,
-        "crema_leche": 8000, "yogurt_griego": 4000,
+        # Proteinas
+        "carne_res": 24000, "higado_res": 8000, "carne_molida": 16000,
+        "carne_mechar": 22000, "pechuga_pollo": 18500, "pollo_desmechado": 18000,
+        "muslo_pollo": 14000, "alitas_pollo": 12000,
+        "carne_cerdo": 18000, "costilla_cerdo": 22000, "tocino": 16000,
+        "salchichas": 12000, "chorizo": 3500, "huevo": 550,
+        # Lacteos
+        "yogurt_griego": 4000, "queso_mozzarella": 12000, "queso_parmesano": 15000,
+        "queso_tajado": 10000, "queso_fundir": 11000, "leche": 3200,
+        "mantequilla": 16000, "crema_leche": 8000,
+        # Vegetales
         "tomate": 3500, "cebolla": 2800, "cebolla_larga": 2000,
-        "lechuga": 2500, "zanahoria": 2200, "brocoli": 3500,
-        "espinaca": 2500, "champiñones": 8000, "aji": 3000,
-        "cilantro": 1000, "ajo": 12000, "pimenton": 3500,
-        "pepino": 2000, "zapallo": 2500, "arvejas": 3000,
-        "aguacate": 5000, "banano": 2500, "fresas": 7000, "limon": 500,
-        "arroz": 4000, "lentejas": 3500, "frijol_negro": 4500, "frijol_rojo": 4500,
-        "avena": 3500, "pan_integral": 6000, "arepa": 2000,
-        "tortilla_harina": 4500, "cereal": 8000, "harina": 3000,
-        "pasta": 4000, "pan_hamburguesa": 3000, "granola": 9000,
-        "mermelada": 6000,
-        "papa": 2200, "papa_francesa": 8000, "yuca": 2500, "platano_verde": 1500,
-        "platano_maduro": 1800, "mazorca": 1500,
-        "semillas_chia": 8000,
-        "sal": 1500, "azucar": 3000, "comino": 2000,
-        "canela": 2500, "oregano": 1500, "miel": 10000,
-        "chocolate_polvo": 12000, "salsa_bbq": 8000,
-        "aceite": 5500, "aceite_oliva": 18000,
+        "lechuga": 2500, "zanahoria": 2200, "pimenton": 3500,
+        "calabacin": 3000, "repollo": 2000, "apio": 2500,
+        "ajo": 12000, "cilantro": 1000, "albahaca": 2000,
+        # Frutas
+        "aguacate": 5000, "banano": 2500, "pina": 4000, "papaya": 3000,
+        "manzana": 4000, "uva": 6000, "mango": 3500, "limon": 500,
+        # Granos y Cereales
+        "arroz": 4000, "pasta_larga": 4000, "pasta_corta": 4000, "lasagna": 5000,
+        "arepa": 2000, "pan_tajado": 6000, "pan_frances": 5000,
+        "tortilla_grande": 4500, "pan_hamburguesa": 3000, "pan_perro": 2500,
+        "waffles": 12000, "pandebonos": 2000, "masa_empanadas": 5000,
+        # Tuberculos
+        "papa_pastusa": 2200, "papa_criolla": 3500, "papa_francesa": 8000,
+        "platano_maduro": 1800, "platano_verde": 1500, "ripio_papa": 8000,
+        # Condimentos
+        "sal": 1500, "pimienta": 2000, "comino": 2000, "paprika": 2500,
+        "oregano": 1500, "tomillo": 2000, "color": 2000, "ajo_polvo": 3000,
+        "bicarbonato": 2000,
+        "cafe": 15000, "chocolate_pastilla": 12000, "milo": 15000,
+        "pasta_tomate": 5000, "mayonesa": 8000, "mostaza": 5000,
+        "salsa_bbq": 8000, "salsa_soya": 6000, "salsa_cesar": 10000,
+        "miel": 10000, "vinagre_blanco": 3000, "vinagre_balsamico": 8000,
+        # Aceites
+        "aceite_vegetal": 5500, "aceite_oliva": 18000,
+        # Pan y Reposteria
+        "crutones": 8000, "miga_pan": 5000,
     }
 
 

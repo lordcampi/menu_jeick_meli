@@ -1,1182 +1,2958 @@
 """
-Base de datos de recetas para el planificador de comidas
+Recetario completo de 15 días para Jeick y Melis (V2).
+Generado automáticamente.
 """
 
-RECETAS = {
-    "desayunos": [
-        {
-            "id": "des_01",
-            "nombre": "Arepas con huevo y aguacate",
-            "categoria": "desayuno",
-            "tiempo_preparacion": "20 min",
-            "dificultad": "facil",
-            "ingredientes": {
-                "arepa": {"cantidad": 2, "unidad": "unidades", "tipo": "unidad"},
-                "huevo": {"cantidad": 2, "unidad": "unidades", "tipo": "unidad"},
-                "aguacate": {"cantidad": 100, "unidad": "gr", "tipo": "peso"},
-                "tomate": {"cantidad": 60, "unidad": "gr", "tipo": "peso"},
-                "cilantro": {"cantidad": 5, "unidad": "gr", "tipo": "peso"},
-                "sal": {"cantidad": 2, "unidad": "gr", "tipo": "peso"}
-            },
-            "preparacion": [
-                "Asar las arepas hasta que esten doradas",
-                "Freir los huevos con un poco de aceite",
-                "Cortar el aguacate en tajadas",
-                "Picar tomate y cilantro finamente",
-                "Servir la arepa con huevo, aguacate y la mezcla de tomate y cilantro"
-            ],
-            "informacion_nutricional": {
-                "calorias": 380, "proteinas": 18, "carbohidratos": 42, "grasas": 16, "fibra": 6
-            },
-            "tags": ["colombiano", "tradicional"]
+# ============================================================
+# FUNCIONES AUXILIARES
+# ============================================================
+
+def ing(cantidad, unidad="g", tipo="peso"):
+    """Define un ingrediente con cantidad, unidad y tipo."""
+    return {"cantidad": cantidad, "unidad": unidad, "tipo": tipo}
+
+
+def info_nutri(cal, prot, carb, gras, fib=0):
+    """Define la información nutricional de una receta."""
+    return {
+        "calorias": cal,
+        "proteinas": prot,
+        "carbohidratos": carb,
+        "grasas": gras,
+        "fibra": fib,
+    }
+
+
+def desayuno(nombre, ingredientes, preparacion, info_nutricional,
+             tiempo_preparacion="15 min", dificultad="Facil"):
+    """Crea una receta de desayuno."""
+    return {
+        "nombre": nombre,
+        "ingredientes": ingredientes,
+        "preparacion": preparacion,
+        "informacion_nutricional": info_nutricional,
+        "tiempo_preparacion": tiempo_preparacion,
+        "dificultad": dificultad,
+    }
+
+
+def almuerzo(nombre, ingredientes, preparacion, info_nutricional,
+             tiempo_preparacion="30 min", dificultad="Media"):
+    """Crea una receta de almuerzo."""
+    return {
+        "nombre": nombre,
+        "ingredientes": ingredientes,
+        "preparacion": preparacion,
+        "informacion_nutricional": info_nutricional,
+        "tiempo_preparacion": tiempo_preparacion,
+        "dificultad": dificultad,
+    }
+
+
+def cena(nombre, ingredientes, preparacion, info_nutricional,
+         tiempo_preparacion="20 min", dificultad="Facil"):
+    """Crea una receta de cena."""
+    return {
+        "nombre": nombre,
+        "ingredientes": ingredientes,
+        "preparacion": preparacion,
+        "informacion_nutricional": info_nutricional,
+        "tiempo_preparacion": tiempo_preparacion,
+        "dificultad": dificultad,
+    }
+
+
+# ============================================================
+# RECETAS DEL MENÚ
+# ============================================================
+
+albondigas_en_salsa_y_pure_de_papa = {
+    "nombre": "Albóndigas en salsa + puré de papa",
+    "ingredientes": {
+        "carne_molida": {
+            "cantidad": 300,
+            "unidad": "g",
+            "tipo": "peso"
         },
-        {
-            "id": "des_02",
-            "nombre": "Huevos pericos con arepa",
-            "categoria": "desayuno",
-            "tiempo_preparacion": "15 min",
-            "dificultad": "facil",
-            "ingredientes": {
-                "huevo": {"cantidad": 3, "unidad": "unidades", "tipo": "unidad"},
-                "tomate": {"cantidad": 80, "unidad": "gr", "tipo": "peso"},
-                "cebolla_larga": {"cantidad": 30, "unidad": "gr", "tipo": "peso"},
-                "aceite": {"cantidad": 10, "unidad": "ml", "tipo": "volumen"},
-                "arepa": {"cantidad": 2, "unidad": "unidades", "tipo": "unidad"},
-                "sal": {"cantidad": 2, "unidad": "gr", "tipo": "peso"}
-            },
-            "preparacion": [
-                "Picar tomate y cebolla finamente",
-                "Batir los huevos",
-                "Sofreir tomate y cebolla en aceite",
-                "Agregar huevos batidos y revolver",
-                "Servir con arepas asadas"
-            ],
-            "informacion_nutricional": {
-                "calorias": 350, "proteinas": 20, "carbohidratos": 35, "grasas": 14, "fibra": 5
-            },
-            "tags": ["colombiano", "rapido"]
+        "papa_pastusa": {
+            "cantidad": 300,
+            "unidad": "g",
+            "tipo": "peso"
         },
-        {
-            "id": "des_03",
-            "nombre": "Avena fria con frutas",
-            "categoria": "desayuno",
-            "tiempo_preparacion": "10 min",
-            "dificultad": "facil",
-            "ingredientes": {
-                "avena": {"cantidad": 100, "unidad": "gr", "tipo": "peso"},
-                "leche": {"cantidad": 300, "unidad": "ml", "tipo": "volumen"},
-                "banano": {"cantidad": 1, "unidad": "unidades", "tipo": "unidad"},
-                "fresas": {"cantidad": 100, "unidad": "gr", "tipo": "peso"},
-                "miel": {"cantidad": 20, "unidad": "ml", "tipo": "volumen"}
-            },
-            "preparacion": [
-                "Mezclar la avena con leche fria",
-                "Dejar reposar 5 minutos",
-                "Cortar banano y fresas en rodajas",
-                "Agregar frutas a la avena",
-                "Endulzar con miel al gusto"
-            ],
-            "informacion_nutricional": {
-                "calorias": 380, "proteinas": 14, "carbohidratos": 55, "grasas": 10, "fibra": 7
-            },
-            "tags": ["saludable", "rapido", "sin_coccion"]
+        "tomate": {
+            "cantidad": 100,
+            "unidad": "g",
+            "tipo": "peso"
         },
-        {
-            "id": "des_04",
-            "nombre": "Panqueques con fruta",
-            "categoria": "desayuno",
-            "tiempo_preparacion": "20 min",
-            "dificultad": "media",
-            "ingredientes": {
-                "harina": {"cantidad": 150, "unidad": "gr", "tipo": "peso"},
-                "huevo": {"cantidad": 1, "unidad": "unidades", "tipo": "unidad"},
-                "leche": {"cantidad": 200, "unidad": "ml", "tipo": "volumen"},
-                "azucar": {"cantidad": 15, "unidad": "gr", "tipo": "peso"},
-                "mantequilla": {"cantidad": 20, "unidad": "gr", "tipo": "peso"},
-                "banano": {"cantidad": 1, "unidad": "unidades", "tipo": "unidad"}
-            },
-            "preparacion": [
-                "Mezclar harina, huevo, leche y azucar",
-                "Batir hasta obtener mezcla homogenea",
-                "Calentar sarten con mantequilla",
-                "Verter porciones y cocinar hasta dorar",
-                "Servir con banano en rodajas"
-            ],
-            "informacion_nutricional": {
-                "calorias": 420, "proteinas": 15, "carbohidratos": 55, "grasas": 16, "fibra": 3
-            },
-            "tags": ["especial", "fin_de_semana"]
+        "cebolla": {
+            "cantidad": 30,
+            "unidad": "g",
+            "tipo": "peso"
         },
-        {
-            "id": "des_05",
-            "nombre": "Cereal con frutas y leche",
-            "categoria": "desayuno",
-            "tiempo_preparacion": "5 min",
-            "dificultad": "facil",
-            "ingredientes": {
-                "cereal": {"cantidad": 80, "unidad": "gr", "tipo": "peso"},
-                "leche": {"cantidad": 200, "unidad": "ml", "tipo": "volumen"},
-                "fresas": {"cantidad": 100, "unidad": "gr", "tipo": "peso"},
-                "banano": {"cantidad": 1, "unidad": "unidades", "tipo": "unidad"}
-            },
-            "preparacion": [
-                "Servir el cereal en un tazon",
-                "Agregar leche fria",
-                "Cortar frutas y agregar encima",
-                "Mezclar y disfrutar"
-            ],
-            "informacion_nutricional": {
-                "calorias": 340, "proteinas": 11, "carbohidratos": 52, "grasas": 9, "fibra": 5
-            },
-            "tags": ["rapido", "sin_coccion"]
+        "leche": {
+            "cantidad": 30,
+            "unidad": "ml",
+            "tipo": "volumen"
         },
-        {
-            "id": "des_06",
-            "nombre": "Tortilla de huevo con jamon y queso",
-            "categoria": "desayuno",
-            "tiempo_preparacion": "10 min",
-            "dificultad": "facil",
-            "ingredientes": {
-                "huevo": {"cantidad": 3, "unidad": "unidades", "tipo": "unidad"},
-                "jamon": {"cantidad": 60, "unidad": "gr", "tipo": "peso"},
-                "queso_fresco": {"cantidad": 60, "unidad": "gr", "tipo": "peso"},
-                "aceite": {"cantidad": 10, "unidad": "ml", "tipo": "volumen"},
-                "sal": {"cantidad": 2, "unidad": "gr", "tipo": "peso"}
-            },
-            "preparacion": [
-                "Batir los huevos con sal",
-                "Picar jamon en cuadritos",
-                "Calentar sarten con aceite",
-                "Verter huevos, agregar jamon y queso",
-                "Cocinar hasta que cuaje"
-            ],
-            "informacion_nutricional": {
-                "calorias": 340, "proteinas": 28, "carbohidratos": 5, "grasas": 24, "fibra": 0
-            },
-            "tags": ["proteina", "rapido"]
+        "mantequilla": {
+            "cantidad": 10,
+            "unidad": "g",
+            "tipo": "peso"
         },
-        {
-            "id": "des_07",
-            "nombre": "Arepas con queso y jamon",
-            "categoria": "desayuno",
-            "tiempo_preparacion": "15 min",
-            "dificultad": "facil",
-            "ingredientes": {
-                "arepa": {"cantidad": 2, "unidad": "unidades", "tipo": "unidad"},
-                "queso_fresco": {"cantidad": 80, "unidad": "gr", "tipo": "peso"},
-                "jamon": {"cantidad": 60, "unidad": "gr", "tipo": "peso"},
-                "mantequilla": {"cantidad": 10, "unidad": "gr", "tipo": "peso"}
-            },
-            "preparacion": [
-                "Asar las arepas hasta dorar",
-                "Rallar el queso fresco",
-                "Picar jamon en tiras",
-                "Abrir arepas y rellenar con queso y jamon",
-                "Calentar en sarten con mantequilla hasta derretir queso"
-            ],
-            "informacion_nutricional": {
-                "calorias": 370, "proteinas": 20, "carbohidratos": 38, "grasas": 16, "fibra": 3
-            },
-            "tags": ["colombiano", "rapido"]
+        "miga_pan": {
+            "cantidad": 20,
+            "unidad": "g",
+            "tipo": "peso"
         },
-        {
-            "id": "des_08",
-            "nombre": "Frutas picadas con yogurt griego",
-            "categoria": "desayuno",
-            "tiempo_preparacion": "10 min",
-            "dificultad": "facil",
-            "ingredientes": {
-                "fresas": {"cantidad": 100, "unidad": "gr", "tipo": "peso"},
-                "banano": {"cantidad": 1, "unidad": "unidades", "tipo": "unidad"},
-                "yogurt_griego": {"cantidad": 200, "unidad": "ml", "tipo": "volumen"},
-                "miel": {"cantidad": 15, "unidad": "ml", "tipo": "volumen"},
-                "granola": {"cantidad": 20, "unidad": "gr", "tipo": "peso"}
-            },
-            "preparacion": [
-                "Lavar y cortar fresas en mitades",
-                "Pelar y cortar banano en rodajas",
-                "Servir yogurt griego en tazon",
-                "Agregar frutas encima",
-                "Decorar con granola y miel"
-            ],
-            "informacion_nutricional": {
-                "calorias": 310, "proteinas": 12, "carbohidratos": 48, "grasas": 8, "fibra": 5
-            },
-            "tags": ["saludable", "rapido", "sin_coccion"]
+        "huevo": {
+            "cantidad": 50,
+            "unidad": "g",
+            "tipo": "peso"
         },
-        {
-            "id": "des_09",
-            "nombre": "Chocolate frio con pan",
-            "categoria": "desayuno",
-            "tiempo_preparacion": "5 min",
-            "dificultad": "facil",
-            "ingredientes": {
-                "leche": {"cantidad": 400, "unidad": "ml", "tipo": "volumen"},
-                "chocolate_polvo": {"cantidad": 30, "unidad": "gr", "tipo": "peso"},
-                "pan_integral": {"cantidad": 100, "unidad": "gr", "tipo": "peso"},
-                "mantequilla": {"cantidad": 10, "unidad": "gr", "tipo": "peso"}
-            },
-            "preparacion": [
-                "Licuar leche con chocolate en polvo",
-                "Servir frio en vaso",
-                "Tostar pan y untar con mantequilla",
-                "Acompanar el chocolate con el pan"
-            ],
-            "informacion_nutricional": {
-                "calorias": 350, "proteinas": 12, "carbohidratos": 48, "grasas": 12, "fibra": 4
-            },
-            "tags": ["rapido", "colombiano"]
+        "aceite_vegetal": {
+            "cantidad": 15,
+            "unidad": "ml",
+            "tipo": "volumen"
         },
-        {
-            "id": "des_10",
-            "nombre": "Tostada aguacate y jamon",
-            "categoria": "desayuno",
-            "tiempo_preparacion": "10 min",
-            "dificultad": "facil",
-            "ingredientes": {
-                "pan_integral": {"cantidad": 100, "unidad": "gr", "tipo": "peso"},
-                "aguacate": {"cantidad": 80, "unidad": "gr", "tipo": "peso"},
-                "jamon": {"cantidad": 60, "unidad": "gr", "tipo": "peso"},
-                "limon": {"cantidad": 1, "unidad": "unidades", "tipo": "unidad"},
-                "sal": {"cantidad": 2, "unidad": "gr", "tipo": "peso"}
-            },
-            "preparacion": [
-                "Tostar el pan integral hasta que este dorado",
-                "Machacar el aguacate con limon y sal",
-                "Untar el aguacate sobre las tostadas",
-                "Colocar jamon encima",
-                "Servir inmediatamente"
-            ],
-            "informacion_nutricional": {
-                "calorias": 360, "proteinas": 16, "carbohidratos": 32, "grasas": 18, "fibra": 6
-            },
-            "tags": ["rapido", "saludable"]
+        "sal": {
+            "cantidad": 5,
+            "unidad": "g",
+            "tipo": "peso"
         },
-        {
-            "id": "des_11",
-            "nombre": "Tostadas de arroz con mermelada y queso fresco",
-            "categoria": "desayuno",
-            "tiempo_preparacion": "10 min",
-            "dificultad": "facil",
-            "ingredientes": {
-                "pan_integral": {"cantidad": 100, "unidad": "gr", "tipo": "peso"},
-                "mermelada": {"cantidad": 40, "unidad": "gr", "tipo": "peso"},
-                "queso_fresco": {"cantidad": 120, "unidad": "gr", "tipo": "peso"}
-            },
-            "preparacion": [
-                "Tostar ligeramente el pan integral",
-                "Untar mermelada en una tostada",
-                "Colocar queso fresco encima (cuajada/queso fresco es lo mismo)",
-                "Repetir con la segunda tostada",
-                "Servir al momento"
-            ],
-            "informacion_nutricional": {
-                "calorias": 390, "proteinas": 14, "carbohidratos": 48, "grasas": 14, "fibra": 4
-            },
-            "tags": ["rapido", "dulce"]
+        "ajo": {
+            "cantidad": 4,
+            "unidad": "g",
+            "tipo": "peso"
         },
-        {
-            "id": "des_12",
-            "nombre": "Empanadas de carne desayuno",
-            "categoria": "desayuno",
-            "tiempo_preparacion": "15 min",
-            "dificultad": "facil",
-            "ingredientes": {
-                "empanadas_carne": {"cantidad": 6, "unidad": "unidades", "tipo": "unidad"},
-                "aceite": {"cantidad": 5, "unidad": "ml", "tipo": "volumen"},
-                "limon": {"cantidad": 1, "unidad": "unidades", "tipo": "unidad"}
-            },
-            "preparacion": [
-                "Comprar empanadas de carne ya hechas",
-                "Pincelar muy poco aceite (opcional)",
-                "Calentar en Air Fryer 8 min a 180 C hasta dorar",
-                "Servir con limon al gusto"
-            ],
-            "informacion_nutricional": {
-                "calorias": 420, "proteinas": 18, "carbohidratos": 45, "grasas": 20, "fibra": 3
-            },
-            "tags": ["colombiano", "tradicional"]
-        },
-        {
-            "id": "des_13",
-            "nombre": "Carimañola de carne",
-            "categoria": "desayuno",
-            "tiempo_preparacion": "15 min",
-            "dificultad": "facil",
-            "ingredientes": {
-                "carimañolas": {"cantidad": 4, "unidad": "unidades", "tipo": "unidad"},
-                "aceite": {"cantidad": 5, "unidad": "ml", "tipo": "volumen"}
-            },
-            "preparacion": [
-                "Comprar carimañolas de carne ya hechas",
-                "Pincelar muy poco aceite (opcional)",
-                "Calentar en Air Fryer 10 min a 190 C hasta dorar",
-                "Servir caliente"
-            ],
-            "informacion_nutricional": {
-                "calorias": 450, "proteinas": 16, "carbohidratos": 48, "grasas": 22, "fibra": 3
-            },
-            "tags": ["colombiano", "tradicional"]
-        },
-        {
-            "id": "des_14",
-            "nombre": "Arepa reina pepiada",
-            "categoria": "desayuno",
-            "tiempo_preparacion": "25 min",
-            "dificultad": "facil",
-            "ingredientes": {
-                "arepa": {"cantidad": 2, "unidad": "unidades", "tipo": "unidad"},
-                "pechuga_pollo": {"cantidad": 200, "unidad": "gr", "tipo": "peso"},
-                "aguacate": {"cantidad": 100, "unidad": "gr", "tipo": "peso"},
-                "limon": {"cantidad": 1, "unidad": "unidades", "tipo": "unidad"},
-                "sal": {"cantidad": 2, "unidad": "gr", "tipo": "peso"}
-            },
-            "preparacion": [
-                "Cocinar pechuga de pollo y desmechar finamente",
-                "Asar las arepas hasta que esten doradas",
-                "Machacar aguacate con limon y sal",
-                "Abrir arepas y rellenar con pollo y aguacate",
-                "Servir inmediatamente"
-            ],
-            "informacion_nutricional": {
-                "calorias": 400, "proteinas": 28, "carbohidratos": 38, "grasas": 14, "fibra": 5
-            },
-            "tags": ["venezolano", "proteina"]
-        },
-        {
-            "id": "des_15",
-            "nombre": "Arepas con huevo sin aguacate",
-            "categoria": "desayuno",
-            "tiempo_preparacion": "20 min",
-            "dificultad": "facil",
-            "ingredientes": {
-                "arepa": {"cantidad": 2, "unidad": "unidades", "tipo": "unidad"},
-                "huevo": {"cantidad": 2, "unidad": "unidades", "tipo": "unidad"},
-                "tomate": {"cantidad": 60, "unidad": "gr", "tipo": "peso"},
-                "cilantro": {"cantidad": 5, "unidad": "gr", "tipo": "peso"},
-                "sal": {"cantidad": 2, "unidad": "gr", "tipo": "peso"}
-            },
-            "preparacion": [
-                "Asar las arepas hasta que esten doradas",
-                "Freir los huevos con un poco de aceite",
-                "Picar tomate y cilantro finamente",
-                "Servir la arepa con huevo y la mezcla de tomate y cilantro",
-                "Sazonar con sal al gusto"
-            ],
-            "informacion_nutricional": {
-                "calorias": 320, "proteinas": 16, "carbohidratos": 40, "grasas": 10, "fibra": 4
-            },
-            "tags": ["colombiano", "rapido"]
+        "pimienta": {
+            "cantidad": 1,
+            "unidad": "g",
+            "tipo": "peso"
         }
+    },
+    "preparacion": [
+        "Mezclar la carne molida con miga de pan, huevo, ajo picado, sal y pimienta. Formar albóndigas.",
+        "Dorar las albóndigas en aceite vegetal. Reservar.",
+        "Licuar tomate con cebolla y un poco de agua para la salsa.",
+        "Verter la salsa sobre las albóndigas y cocer a fuego bajo 15 min.",
+        "Pelar y hervir las papas hasta blandas. Hacer puré con leche y mantequilla.",
+        "Servir las albóndigas con la salsa y el puré de papa."
     ],
-    "almuerzos": [
-        {
-            "id": "alm_01",
-            "nombre": "Bistec de res con arroz y ensalada",
-            "categoria": "almuerzo",
-            "tiempo_preparacion": "35 min",
-            "dificultad": "facil",
-            "ingredientes": {
-                "bistec_res": {"cantidad": 300, "unidad": "gr", "tipo": "peso"},
-                "arroz": {"cantidad": 200, "unidad": "gr", "tipo": "peso"},
-                "lechuga": {"cantidad": 100, "unidad": "gr", "tipo": "peso"},
-                "tomate": {"cantidad": 100, "unidad": "gr", "tipo": "peso"},
-                "limon": {"cantidad": 1, "unidad": "unidades", "tipo": "unidad"},
-                "aceite": {"cantidad": 15, "unidad": "ml", "tipo": "volumen"},
-                "sal": {"cantidad": 3, "unidad": "gr", "tipo": "peso"}
-            },
-            "preparacion": [
-                "Sazonar bistec con sal y limon",
-                "Cocinar arroz normalmente",
-                "Cocinar bistec a la plancha 4 min por lado",
-                "Lavar y cortar lechuga y tomate",
-                "Servir bistec con arroz y ensalada"
-            ],
-            "informacion_nutricional": {
-                "calorias": 560, "proteinas": 40, "carbohidratos": 55, "grasas": 18, "fibra": 5
-            },
-            "tags": ["proteina", "completo"]
-        },
-        {
-            "id": "alm_02",
-            "nombre": "Pollo guisado con verduras y arroz",
-            "categoria": "almuerzo",
-            "tiempo_preparacion": "40 min",
-            "dificultad": "facil",
-            "ingredientes": {
-                "muslo_pollo": {"cantidad": 400, "unidad": "gr", "tipo": "peso"},
-                "arroz": {"cantidad": 200, "unidad": "gr", "tipo": "peso"},
-                "zanahoria": {"cantidad": 200, "unidad": "gr", "tipo": "peso"},
-                "cebolla": {"cantidad": 80, "unidad": "gr", "tipo": "peso"},
-                "tomate": {"cantidad": 100, "unidad": "gr", "tipo": "peso"},
-                "aceite": {"cantidad": 10, "unidad": "ml", "tipo": "volumen"},
-                "sal": {"cantidad": 3, "unidad": "gr", "tipo": "peso"}
-            },
-            "preparacion": [
-                "Cortar muslo de pollo en presas",
-                "Picar cebolla y tomate",
-                "Sofreir cebolla y tomate en aceite",
-                "Agregar pollo y cocinar 20 min",
-                "Agregar zanahoria en rodajas",
-                "Cocinar hasta que este tierno",
-                "Servir con arroz blanco"
-            ],
-            "informacion_nutricional": {
-                "calorias": 560, "proteinas": 38, "carbohidratos": 58, "grasas": 18, "fibra": 6
-            },
-            "tags": ["saludable", "balanceado", "proteina"]
-        },
-        {
-            "id": "alm_03",
-            "nombre": "Pasta con pollo y champiñones",
-            "categoria": "almuerzo",
-            "tiempo_preparacion": "30 min",
-            "dificultad": "facil",
-            "ingredientes": {
-                "pasta": {"cantidad": 250, "unidad": "gr", "tipo": "peso"},
-                "pechuga_pollo": {"cantidad": 300, "unidad": "gr", "tipo": "peso"},
-                "champiñones": {"cantidad": 150, "unidad": "gr", "tipo": "peso"},
-                "crema_leche": {"cantidad": 100, "unidad": "ml", "tipo": "volumen"},
-                "ajo": {"cantidad": 10, "unidad": "gr", "tipo": "peso"},
-                "aceite": {"cantidad": 15, "unidad": "ml", "tipo": "volumen"},
-                "queso_parmesano": {"cantidad": 30, "unidad": "gr", "tipo": "peso"}
-            },
-            "preparacion": [
-                "Cocinar pasta en agua con sal hasta al dente",
-                "Cortar pollo en tiras y saltear",
-                "Saltear champiñones con ajo",
-                "Mezclar pollo, champiñones y crema de leche",
-                "Servir sobre la pasta con queso parmesano"
-            ],
-            "informacion_nutricional": {
-                "calorias": 600, "proteinas": 38, "carbohidratos": 62, "grasas": 22, "fibra": 4
-            },
-            "tags": ["italiano", "cremoso", "proteina"]
-        },
-        {
-            "id": "alm_04",
-            "nombre": "Albondigas en salsa con pure de papa",
-            "categoria": "almuerzo",
-            "tiempo_preparacion": "45 min",
-            "dificultad": "media",
-            "ingredientes": {
-                "carne_molida": {"cantidad": 300, "unidad": "gr", "tipo": "peso"},
-                "papa": {"cantidad": 400, "unidad": "gr", "tipo": "peso"},
-                "tomate": {"cantidad": 120, "unidad": "gr", "tipo": "peso"},
-                "cebolla": {"cantidad": 80, "unidad": "gr", "tipo": "peso"},
-                "huevo": {"cantidad": 1, "unidad": "unidades", "tipo": "unidad"},
-                "leche": {"cantidad": 100, "unidad": "ml", "tipo": "volumen"},
-                "mantequilla": {"cantidad": 20, "unidad": "gr", "tipo": "peso"},
-                "aceite": {"cantidad": 20, "unidad": "ml", "tipo": "volumen"}
-            },
-            "preparacion": [
-                "Mezclar carne molida con huevo y sal",
-                "Formar albondigas y dorar en aceite",
-                "Licuar tomate y cebolla para salsa",
-                "Cocinar albondigas en la salsa 20 min",
-                "Cocinar papas, hacer pure con leche y mantequilla",
-                "Servir albondigas sobre pure"
-            ],
-            "informacion_nutricional": {
-                "calorias": 600, "proteinas": 32, "carbohidratos": 48, "grasas": 28, "fibra": 6
-            },
-            "tags": ["familiar", "reconfortante"]
-        },
-        {
-            "id": "alm_05",
-            "nombre": "Pescado a la plancha con arroz y platano",
-            "categoria": "almuerzo",
-            "tiempo_preparacion": "35 min",
-            "dificultad": "media",
-            "ingredientes": {
-                "filete_pescado": {"cantidad": 350, "unidad": "gr", "tipo": "peso"},
-                "arroz": {"cantidad": 200, "unidad": "gr", "tipo": "peso"},
-                "platano_maduro": {"cantidad": 2, "unidad": "unidades", "tipo": "unidad"},
-                "limon": {"cantidad": 1, "unidad": "unidades", "tipo": "unidad"},
-                "aceite": {"cantidad": 20, "unidad": "ml", "tipo": "volumen"},
-                "sal": {"cantidad": 3, "unidad": "gr", "tipo": "peso"}
-            },
-            "preparacion": [
-                "Marinar pescado con limon y sal",
-                "Cocinar arroz normalmente",
-                "Pelar y cortar platano en tajadas",
-                "Freir tajadas de platano",
-                "Cocinar pescado a la plancha 3-4 min por lado",
-                "Servir con arroz y tajadas"
-            ],
-            "informacion_nutricional": {
-                "calorias": 580, "proteinas": 35, "carbohidratos": 65, "grasas": 18, "fibra": 4
-            },
-            "tags": ["colombiano", "omega3"]
-        },
-        {
-            "id": "alm_06",
-            "nombre": "Chicharron con yuca frita y arroz",
-            "categoria": "almuerzo",
-            "tiempo_preparacion": "50 min",
-            "dificultad": "media",
-            "ingredientes": {
-                "chicharron": {"cantidad": 300, "unidad": "gr", "tipo": "peso"},
-                "yuca": {"cantidad": 300, "unidad": "gr", "tipo": "peso"},
-                "arroz": {"cantidad": 200, "unidad": "gr", "tipo": "peso"},
-                "limon": {"cantidad": 1, "unidad": "unidades", "tipo": "unidad"},
-                "aceite": {"cantidad": 30, "unidad": "ml", "tipo": "volumen"},
-                "sal": {"cantidad": 3, "unidad": "gr", "tipo": "peso"}
-            },
-            "preparacion": [
-                "Cocinar arroz normalmente",
-                "Pelar y cortar yuca en bastones",
-                "Freir yuca en aceite caliente hasta dorar",
-                "Freir chicharron hasta que este crocante",
-                "Servir con limon"
-            ],
-            "informacion_nutricional": {
-                "calorias": 650, "proteinas": 25, "carbohidratos": 55, "grasas": 38, "fibra": 3
-            },
-            "tags": ["colombiano", "ocasional"]
-        },
-        {
-            "id": "alm_07",
-            "nombre": "Sancocho de espinazo",
-            "categoria": "almuerzo",
-            "tiempo_preparacion": "1 hora 30 min",
-            "dificultad": "media",
-            "ingredientes": {
-                "espinazo_cerdo": {"cantidad": 500, "unidad": "gr", "tipo": "peso"},
-                "papa": {"cantidad": 250, "unidad": "gr", "tipo": "peso"},
-                "yuca": {"cantidad": 150, "unidad": "gr", "tipo": "peso"},
-                "platano_verde": {"cantidad": 1, "unidad": "unidades", "tipo": "unidad"},
-                "mazorca": {"cantidad": 2, "unidad": "unidades", "tipo": "unidad"},
-                "cebolla_larga": {"cantidad": 50, "unidad": "gr", "tipo": "peso"},
-                "cilantro": {"cantidad": 15, "unidad": "gr", "tipo": "peso"},
-                "ajo": {"cantidad": 10, "unidad": "gr", "tipo": "peso"},
-                "sal": {"cantidad": 5, "unidad": "gr", "tipo": "peso"}
-            },
-            "preparacion": [
-                "Lavar el espinazo y cortar en trozos",
-                "Hervir en agua con sal, ajo y cebolla por 50 min",
-                "Pelar y cortar papa, yuca y platano",
-                "Agregar verduras y mazorca al caldo",
-                "Cocinar hasta que la carne se desprenda del hueso",
-                "Servir caliente con cilantro picado"
-            ],
-            "informacion_nutricional": {
-                "calorias": 560, "proteinas": 32, "carbohidratos": 52, "grasas": 22, "fibra": 8
-            },
-            "tags": ["colombiano", "tradicional", "familiar"]
-        },
-        {
-            "id": "alm_08",
-            "nombre": "Pabellon criollo venezolano",
-            "categoria": "almuerzo",
-            "tiempo_preparacion": "1 hora",
-            "dificultad": "media",
-            "ingredientes": {
-                "carne_mechar": {"cantidad": 300, "unidad": "gr", "tipo": "peso"},
-                "arroz": {"cantidad": 200, "unidad": "gr", "tipo": "peso"},
-                "frijol_negro": {"cantidad": 250, "unidad": "gr", "tipo": "peso"},
-                "platano_maduro": {"cantidad": 2, "unidad": "unidades", "tipo": "unidad"},
-                "aceite": {"cantidad": 30, "unidad": "ml", "tipo": "volumen"},
-                "cebolla": {"cantidad": 80, "unidad": "gr", "tipo": "peso"},
-                "aji": {"cantidad": 40, "unidad": "gr", "tipo": "peso"},
-                "ajo": {"cantidad": 8, "unidad": "gr", "tipo": "peso"}
-            },
-            "preparacion": [
-                "Cocinar el arroz normalmente",
-                "Freir platano maduro en tajadas",
-                "Cocinar frijoles con alinos",
-                "Cocinar carne mechada con cebolla y aji",
-                "Servir todo por separado en el plato"
-            ],
-            "informacion_nutricional": {
-                "calorias": 580, "proteinas": 30, "carbohidratos": 68, "grasas": 20, "fibra": 10
-            },
-            "tags": ["venezolano", "tradicional", "completo"]
-        },
-        {
-            "id": "alm_09",
-            "nombre": "Hamburguesas caseras",
-            "categoria": "almuerzo",
-            "tiempo_preparacion": "35 min",
-            "dificultad": "facil",
-            "ingredientes": {
-                "carne_molida": {"cantidad": 300, "unidad": "gr", "tipo": "peso"},
-                "pan_hamburguesa": {"cantidad": 2, "unidad": "unidades", "tipo": "unidad"},
-                "papa_francesa": {"cantidad": 300, "unidad": "gr", "tipo": "peso"},
-                "tomate": {"cantidad": 80, "unidad": "gr", "tipo": "peso"},
-                "lechuga": {"cantidad": 60, "unidad": "gr", "tipo": "peso"},
-                "queso_fresco": {"cantidad": 60, "unidad": "gr", "tipo": "peso"},
-                "aceite": {"cantidad": 5, "unidad": "ml", "tipo": "volumen"},
-                "sal": {"cantidad": 3, "unidad": "gr", "tipo": "peso"}
-            },
-            "preparacion": [
-                "Formar hamburguesas con la carne molida",
-                "Cocinar hamburguesas en sarten o Air Fryer 12 min a 190 C",
-                "Cocinar papa francesa congelada en Air Fryer 15 min a 200 C",
-                "Armar hamburguesa con tomate, lechuga y queso",
-                "Servir con papas fritas"
-            ],
-            "informacion_nutricional": {
-                "calorias": 680, "proteinas": 38, "carbohidratos": 55, "grasas": 32, "fibra": 5
-            },
-            "tags": ["rapido", "familiar", "ocasional"]
-        },
-        {
-            "id": "alm_10",
-            "nombre": "Higado encebollado",
-            "categoria": "almuerzo",
-            "tiempo_preparacion": "30 min",
-            "dificultad": "facil",
-            "ingredientes": {
-                "higado_res": {"cantidad": 400, "unidad": "gr", "tipo": "peso"},
-                "cebolla": {"cantidad": 150, "unidad": "gr", "tipo": "peso"},
-                "arroz": {"cantidad": 200, "unidad": "gr", "tipo": "peso"},
-                "limon": {"cantidad": 1, "unidad": "unidades", "tipo": "unidad"},
-                "aceite": {"cantidad": 15, "unidad": "ml", "tipo": "volumen"},
-                "sal": {"cantidad": 3, "unidad": "gr", "tipo": "peso"}
-            },
-            "preparacion": [
-                "Cortar higado en laminas finas",
-                "Cocinar arroz normalmente",
-                "Saltear cebolla en aceite hasta que este transparente",
-                "Agregar higado y cocinar 5 min por lado",
-                "Servir con arroz y limon"
-            ],
-            "informacion_nutricional": {
-                "calorias": 520, "proteinas": 42, "carbohidratos": 52, "grasas": 14, "fibra": 3
-            },
-            "tags": ["colombiano", "proteina", "hierro"]
-        },
-        {
-            "id": "alm_11",
-            "nombre": "Alitas BBQ",
-            "categoria": "almuerzo",
-            "tiempo_preparacion": "45 min",
-            "dificultad": "facil",
-            "ingredientes": {
-                "alitas_pollo": {"cantidad": 800, "unidad": "gr", "tipo": "peso"},
-                "salsa_bbq": {"cantidad": 80, "unidad": "ml", "tipo": "volumen"},
-                "papa_francesa": {"cantidad": 300, "unidad": "gr", "tipo": "peso"},
-                "aceite": {"cantidad": 5, "unidad": "ml", "tipo": "volumen"},
-                "sal": {"cantidad": 3, "unidad": "gr", "tipo": "peso"}
-            },
-            "preparacion": [
-                "Sazonar alitas con sal",
-                "Cocinar alitas en Air Fryer 25 min a 190 C, volteando a mitad",
-                "Cubrir con salsa BBQ y cocinar 5 min mas en Air Fryer",
-                "Cocinar papa francesa congelada en Air Fryer 15 min a 200 C",
-                "Servir alitas con papas"
-            ],
-            "informacion_nutricional": {
-                "calorias": 720, "proteinas": 48, "carbohidratos": 42, "grasas": 38, "fibra": 4
-            },
-            "tags": ["familiar", "ocasional"]
-        },
-        {
-            "id": "alm_12",
-            "nombre": "Frijol rojo con pezuña",
-            "categoria": "almuerzo",
-            "tiempo_preparacion": "2 horas",
-            "dificultad": "media",
-            "ingredientes": {
-                "frijol_rojo": {"cantidad": 250, "unidad": "gr", "tipo": "peso"},
-                "pezuña_res": {"cantidad": 300, "unidad": "gr", "tipo": "peso"},
-                "platano_verde": {"cantidad": 2, "unidad": "unidades", "tipo": "unidad"},
-                "cebolla": {"cantidad": 80, "unidad": "gr", "tipo": "peso"},
-                "tomate": {"cantidad": 100, "unidad": "gr", "tipo": "peso"},
-                "ajo": {"cantidad": 10, "unidad": "gr", "tipo": "peso"}
-            },
-            "preparacion": [
-                "Remojar frijol rojo y pezuña la noche anterior",
-                "Cocinar pezuña con frijol rojo en olla a presion 1 hora",
-                "Sofreir cebolla, tomate y ajo",
-                "Agregar sofrito al guiso y cocinar 20 min mas",
-                "Servir con platano verde cocido o frito"
-            ],
-            "informacion_nutricional": {
-                "calorias": 580, "proteinas": 38, "carbohidratos": 62, "grasas": 16, "fibra": 12
-            },
-            "tags": ["colombiano", "tradicional", "reconfortante"]
-        },
-        {
-            "id": "alm_13",
-            "nombre": "Chuleta de cerdo con papas a la francesa",
-            "categoria": "almuerzo",
-            "tiempo_preparacion": "40 min",
-            "dificultad": "facil",
-            "ingredientes": {
-                "chuleta_cerdo": {"cantidad": 400, "unidad": "gr", "tipo": "peso"},
-                "papa_francesa": {"cantidad": 400, "unidad": "gr", "tipo": "peso"},
-                "aceite": {"cantidad": 5, "unidad": "ml", "tipo": "volumen"},
-                "sal": {"cantidad": 3, "unidad": "gr", "tipo": "peso"}
-            },
-            "preparacion": [
-                "Sazonar chuletas con sal",
-                "Cocinar papa francesa congelada en Air Fryer 15 min a 200 C",
-                "Cocinar chuletas en sarten o Air Fryer 12 min a 190 C",
-                "Servir chuletas con papas a la francesa"
-            ],
-            "informacion_nutricional": {
-                "calorias": 680, "proteinas": 36, "carbohidratos": 48, "grasas": 38, "fibra": 5
-            },
-            "tags": ["proteina", "familiar"]
-        },
-        {
-            "id": "alm_14",
-            "nombre": "Salchipapa con pollo",
-            "categoria": "almuerzo",
-            "tiempo_preparacion": "35 min",
-            "dificultad": "facil",
-            "ingredientes": {
-                "pechuga_pollo": {"cantidad": 250, "unidad": "gr", "tipo": "peso"},
-                "salchicha": {"cantidad": 200, "unidad": "gr", "tipo": "peso"},
-                "tocineta": {"cantidad": 80, "unidad": "gr", "tipo": "peso"},
-                "papa_francesa": {"cantidad": 400, "unidad": "gr", "tipo": "peso"},
-                "queso_fresco": {"cantidad": 60, "unidad": "gr", "tipo": "peso"},
-                "aceite": {"cantidad": 5, "unidad": "ml", "tipo": "volumen"}
-            },
-            "preparacion": [
-                "Cocinar papa francesa congelada en Air Fryer 15 min a 200 C",
-                "Cocinar pechuga en Air Fryer o plancha y cortar en tiras",
-                "Calentar salchichas y tocineta en Air Fryer 8 min a 190 C",
-                "Mezclar todo y servir con queso fresco rallado"
-            ],
-            "informacion_nutricional": {
-                "calorias": 750, "proteinas": 42, "carbohidratos": 52, "grasas": 42, "fibra": 5
-            },
-            "tags": ["colombiano", "rapido", "ocasional"]
-        },
-        {
-            "id": "alm_15",
-            "nombre": "Arroz con pollo",
-            "categoria": "almuerzo",
-            "tiempo_preparacion": "45 min",
-            "dificultad": "facil",
-            "ingredientes": {
-                "pechuga_pollo": {"cantidad": 400, "unidad": "gr", "tipo": "peso"},
-                "arroz": {"cantidad": 250, "unidad": "gr", "tipo": "peso"},
-                "arvejas": {"cantidad": 100, "unidad": "gr", "tipo": "peso"},
-                "zanahoria": {"cantidad": 120, "unidad": "gr", "tipo": "peso"},
-                "cebolla": {"cantidad": 80, "unidad": "gr", "tipo": "peso"},
-                "tomate": {"cantidad": 80, "unidad": "gr", "tipo": "peso"},
-                "ajo": {"cantidad": 10, "unidad": "gr", "tipo": "peso"},
-                "aceite": {"cantidad": 10, "unidad": "ml", "tipo": "volumen"},
-                "sal": {"cantidad": 3, "unidad": "gr", "tipo": "peso"}
-            },
-            "preparacion": [
-                "Cortar pechuga de pollo en cubos",
-                "Sofreir cebolla, ajo y tomate en aceite",
-                "Agregar pollo y dorar por todos lados",
-                "Incorporar arroz, verduras y sal",
-                "Agregar agua y cocinar hasta que el arroz este listo",
-                "Dejar reposar 5 min y servir"
-            ],
-            "informacion_nutricional": {
-                "calorias": 590, "proteinas": 36, "carbohidratos": 68, "grasas": 16, "fibra": 6
-            },
-            "tags": ["colombiano", "tradicional", "completo"]
-        }
-    ],
-    "cenas": [
-        {
-            "id": "cen_01",
-            "nombre": "Ensalada Cesar con pollo",
-            "categoria": "cena",
-            "tiempo_preparacion": "20 min",
-            "dificultad": "facil",
-            "ingredientes": {
-                "lechuga": {"cantidad": 200, "unidad": "gr", "tipo": "peso"},
-                "pechuga_pollo": {"cantidad": 200, "unidad": "gr", "tipo": "peso"},
-                "pan_integral": {"cantidad": 80, "unidad": "gr", "tipo": "peso"},
-                "queso_parmesano": {"cantidad": 30, "unidad": "gr", "tipo": "peso"},
-                "limon": {"cantidad": 1, "unidad": "unidades", "tipo": "unidad"},
-                "aceite_oliva": {"cantidad": 20, "unidad": "ml", "tipo": "volumen"}
-            },
-            "preparacion": [
-                "Lavar y cortar lechuga",
-                "Cocinar pechuga a la plancha y cortar en tiras",
-                "Hacer crutones con pan integral tostado",
-                "Preparar aderezo con limon y aceite de oliva",
-                "Mezclar todo y agregar queso parmesano"
-            ],
-            "informacion_nutricional": {
-                "calorias": 380, "proteinas": 32, "carbohidratos": 20, "grasas": 18, "fibra": 4
-            },
-            "tags": ["ligero", "proteina", "rapido"]
-        },
-        {
-            "id": "cen_02",
-            "nombre": "Sopa de lentejas",
-            "categoria": "cena",
-            "tiempo_preparacion": "40 min",
-            "dificultad": "facil",
-            "ingredientes": {
-                "lentejas": {"cantidad": 250, "unidad": "gr", "tipo": "peso"},
-                "zanahoria": {"cantidad": 100, "unidad": "gr", "tipo": "peso"},
-                "papa": {"cantidad": 150, "unidad": "gr", "tipo": "peso"},
-                "cebolla": {"cantidad": 60, "unidad": "gr", "tipo": "peso"},
-                "ajo": {"cantidad": 8, "unidad": "gr", "tipo": "peso"},
-                "comino": {"cantidad": 2, "unidad": "gr", "tipo": "peso"}
-            },
-            "preparacion": [
-                "Lavar lentejas y dejar en remojo",
-                "Picar verduras",
-                "Cocinar lentejas con verduras",
-                "Agregar comino y condimentos",
-                "Cocinar hasta que lentejas esten tiernas"
-            ],
-            "informacion_nutricional": {
-                "calorias": 320, "proteinas": 22, "carbohidratos": 48, "grasas": 4, "fibra": 10
-            },
-            "tags": ["ligero", "vegetariano", "reconfortante"]
-        },
-        {
-            "id": "cen_03",
-            "nombre": "Tortilla de huevo con champiñones",
-            "categoria": "cena",
-            "tiempo_preparacion": "15 min",
-            "dificultad": "facil",
-            "ingredientes": {
-                "huevo": {"cantidad": 4, "unidad": "unidades", "tipo": "unidad"},
-                "champiñones": {"cantidad": 150, "unidad": "gr", "tipo": "peso"},
-                "cebolla": {"cantidad": 50, "unidad": "gr", "tipo": "peso"},
-                "aceite": {"cantidad": 15, "unidad": "ml", "tipo": "volumen"},
-                "sal": {"cantidad": 2, "unidad": "gr", "tipo": "peso"}
-            },
-            "preparacion": [
-                "Saltear champiñones y cebolla picados",
-                "Batir huevos con sal",
-                "Mezclar todo y verter en sarten caliente",
-                "Cocinar hasta que cuaje por ambos lados",
-                "Servir caliente"
-            ],
-            "informacion_nutricional": {
-                "calorias": 300, "proteinas": 24, "carbohidratos": 8, "grasas": 18, "fibra": 3
-            },
-            "tags": ["ligero", "bajo_en_carbohidratos", "rapido"]
-        },
-        {
-            "id": "cen_04",
-            "nombre": "Wrap de pollo con aguacate",
-            "categoria": "cena",
-            "tiempo_preparacion": "15 min",
-            "dificultad": "facil",
-            "ingredientes": {
-                "tortilla_harina": {"cantidad": 2, "unidad": "unidades", "tipo": "unidad"},
-                "pechuga_pollo": {"cantidad": 200, "unidad": "gr", "tipo": "peso"},
-                "aguacate": {"cantidad": 100, "unidad": "gr", "tipo": "peso"},
-                "tomate": {"cantidad": 80, "unidad": "gr", "tipo": "peso"},
-                "lechuga": {"cantidad": 60, "unidad": "gr", "tipo": "peso"},
-                "limon": {"cantidad": 1, "unidad": "unidades", "tipo": "unidad"},
-                "sal": {"cantidad": 2, "unidad": "gr", "tipo": "peso"}
-            },
-            "preparacion": [
-                "Cocinar pechuga a la plancha y cortar en tiras",
-                "Machacar aguacate con limon y sal",
-                "Picar tomate y lechuga",
-                "Calentar tortillas",
-                "Armar wrap con pollo, aguacate, tomate y lechuga"
-            ],
-            "informacion_nutricional": {
-                "calorias": 410, "proteinas": 30, "carbohidratos": 32, "grasas": 18, "fibra": 7
-            },
-            "tags": ["ligero", "practico", "balanceado"]
-        },
-        {
-            "id": "cen_05",
-            "nombre": "Crema de verduras",
-            "categoria": "cena",
-            "tiempo_preparacion": "30 min",
-            "dificultad": "facil",
-            "ingredientes": {
-                "zapallo": {"cantidad": 250, "unidad": "gr", "tipo": "peso"},
-                "zanahoria": {"cantidad": 100, "unidad": "gr", "tipo": "peso"},
-                "cebolla": {"cantidad": 60, "unidad": "gr", "tipo": "peso"},
-                "papa": {"cantidad": 150, "unidad": "gr", "tipo": "peso"},
-                "crema_leche": {"cantidad": 80, "unidad": "ml", "tipo": "volumen"},
-                "mantequilla": {"cantidad": 15, "unidad": "gr", "tipo": "peso"}
-            },
-            "preparacion": [
-                "Pelar y cortar todas las verduras",
-                "Cocinar en agua hasta que esten tiernas",
-                "Licuar con crema de leche y mantequilla",
-                "Volver a calentar y sazonar",
-                "Servir caliente"
-            ],
-            "informacion_nutricional": {
-                "calorias": 290, "proteinas": 8, "carbohidratos": 38, "grasas": 12, "fibra": 5
-            },
-            "tags": ["ligero", "reconfortante", "vegetariano"]
-        },
-        {
-            "id": "cen_06",
-            "nombre": "Sandwich de jamon y queso",
-            "categoria": "cena",
-            "tiempo_preparacion": "10 min",
-            "dificultad": "facil",
-            "ingredientes": {
-                "pan_integral": {"cantidad": 100, "unidad": "gr", "tipo": "peso"},
-                "jamon": {"cantidad": 100, "unidad": "gr", "tipo": "peso"},
-                "queso_fresco": {"cantidad": 80, "unidad": "gr", "tipo": "peso"},
-                "tomate": {"cantidad": 60, "unidad": "gr", "tipo": "peso"},
-                "lechuga": {"cantidad": 40, "unidad": "gr", "tipo": "peso"},
-                "mantequilla": {"cantidad": 10, "unidad": "gr", "tipo": "peso"}
-            },
-            "preparacion": [
-                "Tostar ligeramente el pan",
-                "Untar mantequilla",
-                "Colocar jamon, queso, tomate y lechuga",
-                "Cerrar sandwich y cortar en diagonal",
-                "Servir inmediatamente"
-            ],
-            "informacion_nutricional": {
-                "calorias": 400, "proteinas": 25, "carbohidratos": 30, "grasas": 20, "fibra": 4
-            },
-            "tags": ["ligero", "rapido", "practico"]
-        },
-        {
-            "id": "cen_07",
-            "nombre": "Arepas rellenas con atun",
-            "categoria": "cena",
-            "tiempo_preparacion": "15 min",
-            "dificultad": "facil",
-            "ingredientes": {
-                "arepa": {"cantidad": 2, "unidad": "unidades", "tipo": "unidad"},
-                "atun": {"cantidad": 200, "unidad": "gr", "tipo": "peso"},
-                "aguacate": {"cantidad": 80, "unidad": "gr", "tipo": "peso"},
-                "tomate": {"cantidad": 80, "unidad": "gr", "tipo": "peso"},
-                "cebolla": {"cantidad": 30, "unidad": "gr", "tipo": "peso"},
-                "limon": {"cantidad": 1, "unidad": "unidades", "tipo": "unidad"}
-            },
-            "preparacion": [
-                "Asar las arepas",
-                "Mezclar atun con cebolla picada y limon",
-                "Cortar aguacate y tomate",
-                "Abrir arepas y rellenar con atun",
-                "Servir con aguacate y tomate al lado"
-            ],
-            "informacion_nutricional": {
-                "calorias": 380, "proteinas": 28, "carbohidratos": 35, "grasas": 14, "fibra": 5
-            },
-            "tags": ["ligero", "colombiano", "rapido"]
-        },
-        {
-            "id": "cen_08",
-            "nombre": "Pasta corta con verduras",
-            "categoria": "cena",
-            "tiempo_preparacion": "25 min",
-            "dificultad": "facil",
-            "ingredientes": {
-                "pasta": {"cantidad": 200, "unidad": "gr", "tipo": "peso"},
-                "tomate": {"cantidad": 120, "unidad": "gr", "tipo": "peso"},
-                "zanahoria": {"cantidad": 60, "unidad": "gr", "tipo": "peso"},
-                "cebolla": {"cantidad": 50, "unidad": "gr", "tipo": "peso"},
-                "ajo": {"cantidad": 8, "unidad": "gr", "tipo": "peso"},
-                "aceite_oliva": {"cantidad": 15, "unidad": "ml", "tipo": "volumen"},
-                "queso_parmesano": {"cantidad": 20, "unidad": "gr", "tipo": "peso"}
-            },
-            "preparacion": [
-                "Cocinar pasta en agua con sal",
-                "Picar tomate, zanahoria y cebolla",
-                "Sofreir verduras con ajo en aceite de oliva",
-                "Mezclar pasta con verduras",
-                "Servir con queso parmesano rallado"
-            ],
-            "informacion_nutricional": {
-                "calorias": 400, "proteinas": 14, "carbohidratos": 55, "grasas": 14, "fibra": 5
-            },
-            "tags": ["ligero", "vegetariano", "rapido"]
-        },
-        {
-            "id": "cen_09",
-            "nombre": "Sopa de pollo con verduras",
-            "categoria": "cena",
-            "tiempo_preparacion": "35 min",
-            "dificultad": "facil",
-            "ingredientes": {
-                "pechuga_pollo": {"cantidad": 200, "unidad": "gr", "tipo": "peso"},
-                "zanahoria": {"cantidad": 80, "unidad": "gr", "tipo": "peso"},
-                "papa": {"cantidad": 150, "unidad": "gr", "tipo": "peso"},
-                "cebolla": {"cantidad": 50, "unidad": "gr", "tipo": "peso"},
-                "cilantro": {"cantidad": 10, "unidad": "gr", "tipo": "peso"},
-                "sal": {"cantidad": 3, "unidad": "gr", "tipo": "peso"}
-            },
-            "preparacion": [
-                "Cortar pechuga en cubos pequenos",
-                "Picar zanahoria, papa y cebolla",
-                "Hervir todo en agua con sal por 25 min",
-                "Agregar cilantro picado al final",
-                "Servir caliente"
-            ],
-            "informacion_nutricional": {
-                "calorias": 300, "proteinas": 28, "carbohidratos": 25, "grasas": 8, "fibra": 4
-            },
-            "tags": ["ligero", "reconfortante", "proteina"]
-        },
-        {
-            "id": "cen_10",
-            "nombre": "Ensalada de pollo y aguacate",
-            "categoria": "cena",
-            "tiempo_preparacion": "20 min",
-            "dificultad": "facil",
-            "ingredientes": {
-                "pechuga_pollo": {"cantidad": 200, "unidad": "gr", "tipo": "peso"},
-                "lechuga": {"cantidad": 150, "unidad": "gr", "tipo": "peso"},
-                "aguacate": {"cantidad": 100, "unidad": "gr", "tipo": "peso"},
-                "tomate": {"cantidad": 80, "unidad": "gr", "tipo": "peso"},
-                "limon": {"cantidad": 1, "unidad": "unidades", "tipo": "unidad"},
-                "aceite_oliva": {"cantidad": 10, "unidad": "ml", "tipo": "volumen"},
-                "sal": {"cantidad": 2, "unidad": "gr", "tipo": "peso"}
-            },
-            "preparacion": [
-                "Cocinar pechuga a la plancha o en Air Fryer 12 min a 190 C",
-                "Lavar y cortar lechuga y tomate",
-                "Cortar aguacate en tajadas",
-                "Mezclar todo con limon, aceite de oliva y sal",
-                "Servir fresco"
-            ],
-            "informacion_nutricional": {
-                "calorias": 360, "proteinas": 32, "carbohidratos": 14, "grasas": 20, "fibra": 6
-            },
-            "tags": ["ligero", "proteina", "rapido"]
-        },
-        {
-            "id": "cen_11",
-            "nombre": "Arepa con chorizo",
-            "categoria": "cena",
-            "tiempo_preparacion": "15 min",
-            "dificultad": "facil",
-            "ingredientes": {
-                "arepa": {"cantidad": 2, "unidad": "unidades", "tipo": "unidad"},
-                "chorizo": {"cantidad": 2, "unidad": "unidades", "tipo": "unidad"},
-                "cebolla": {"cantidad": 50, "unidad": "gr", "tipo": "peso"},
-                "limon": {"cantidad": 1, "unidad": "unidades", "tipo": "unidad"}
-            },
-            "preparacion": [
-                "Calentar arepas en Air Fryer o sarten hasta dorar",
-                "Cocinar chorizos en Air Fryer 10 min a 190 C o a la plancha",
-                "Picar cebolla finamente",
-                "Abrir arepas y rellenar con chorizo y cebolla",
-                "Servir con limon al gusto"
-            ],
-            "informacion_nutricional": {
-                "calorias": 420, "proteinas": 18, "carbohidratos": 38, "grasas": 22, "fibra": 3
-            },
-            "tags": ["colombiano", "rapido"]
-        },
-        {
-            "id": "cen_12",
-            "nombre": "Crema de pescado",
-            "categoria": "cena",
-            "tiempo_preparacion": "35 min",
-            "dificultad": "facil",
-            "ingredientes": {
-                "filete_pescado": {"cantidad": 300, "unidad": "gr", "tipo": "peso"},
-                "papa": {"cantidad": 200, "unidad": "gr", "tipo": "peso"},
-                "cebolla": {"cantidad": 60, "unidad": "gr", "tipo": "peso"},
-                "crema_leche": {"cantidad": 100, "unidad": "ml", "tipo": "volumen"},
-                "cilantro": {"cantidad": 10, "unidad": "gr", "tipo": "peso"}
-            },
-            "preparacion": [
-                "Cocinar pescado en agua con cebolla",
-                "Agregar papas picadas y cocinar hasta tiernas",
-                "Desmenuzar el pescado en el caldo",
-                "Licuar con crema de leche",
-                "Servir caliente con cilantro picado"
-            ],
-            "informacion_nutricional": {
-                "calorias": 340, "proteinas": 28, "carbohidratos": 28, "grasas": 14, "fibra": 3
-            },
-            "tags": ["ligero", "reconfortante", "omega3"]
-        },
-        {
-            "id": "cen_13",
-            "nombre": "Guisado de menudencias de pollo",
-            "categoria": "cena",
-            "tiempo_preparacion": "40 min",
-            "dificultad": "media",
-            "ingredientes": {
-                "menudencias_pollo": {"cantidad": 400, "unidad": "gr", "tipo": "peso"},
-                "papa": {"cantidad": 200, "unidad": "gr", "tipo": "peso"},
-                "zanahoria": {"cantidad": 80, "unidad": "gr", "tipo": "peso"},
-                "cebolla": {"cantidad": 60, "unidad": "gr", "tipo": "peso"},
-                "ajo": {"cantidad": 8, "unidad": "gr", "tipo": "peso"},
-                "tomate": {"cantidad": 80, "unidad": "gr", "tipo": "peso"}
-            },
-            "preparacion": [
-                "Lavar y picar menudencias de pollo",
-                "Sofreir cebolla, ajo y tomate",
-                "Agregar menudencias y cocinar 15 min",
-                "Incorporar papa y zanahoria picadas",
-                "Cocinar hasta que verduras esten tiernas y servir"
-            ],
-            "informacion_nutricional": {
-                "calorias": 320, "proteinas": 30, "carbohidratos": 28, "grasas": 10, "fibra": 4
-            },
-            "tags": ["colombiano", "economico", "proteina"]
-        },
-        {
-            "id": "cen_14",
-            "nombre": "Sopa de arroz con pollo",
-            "categoria": "cena",
-            "tiempo_preparacion": "40 min",
-            "dificultad": "facil",
-            "ingredientes": {
-                "muslo_pollo": {"cantidad": 300, "unidad": "gr", "tipo": "peso"},
-                "arroz": {"cantidad": 150, "unidad": "gr", "tipo": "peso"},
-                "papa": {"cantidad": 150, "unidad": "gr", "tipo": "peso"},
-                "zanahoria": {"cantidad": 80, "unidad": "gr", "tipo": "peso"},
-                "cilantro": {"cantidad": 10, "unidad": "gr", "tipo": "peso"},
-                "sal": {"cantidad": 3, "unidad": "gr", "tipo": "peso"}
-            },
-            "preparacion": [
-                "Cortar muslo de pollo en presas",
-                "Hervir pollo en agua con sal por 20 min",
-                "Agregar arroz, papa y zanahoria picadas",
-                "Cocinar hasta que arroz y verduras esten listos",
-                "Servir caliente con cilantro picado"
-            ],
-            "informacion_nutricional": {
-                "calorias": 360, "proteinas": 28, "carbohidratos": 38, "grasas": 10, "fibra": 4
-            },
-            "tags": ["ligero", "reconfortante", "colombiano"]
-        },
-        {
-            "id": "cen_15",
-            "nombre": "Patacon con carne mechada",
-            "categoria": "cena",
-            "tiempo_preparacion": "35 min",
-            "dificultad": "media",
-            "ingredientes": {
-                "platano_verde": {"cantidad": 2, "unidad": "unidades", "tipo": "unidad"},
-                "carne_mechar": {"cantidad": 200, "unidad": "gr", "tipo": "peso"},
-                "queso_fresco": {"cantidad": 60, "unidad": "gr", "tipo": "peso"},
-                "aceite": {"cantidad": 30, "unidad": "ml", "tipo": "volumen"},
-                "sal": {"cantidad": 2, "unidad": "gr", "tipo": "peso"}
-            },
-            "preparacion": [
-                "Pelar y cortar platano verde en rodajas gruesas",
-                "Freir platano, aplastar y freir de nuevo",
-                "Calentar carne mechada con un poco de aceite",
-                "Colocar carne sobre cada patacon",
-                "Agregar queso fresco y servir caliente"
-            ],
-            "informacion_nutricional": {
-                "calorias": 450, "proteinas": 22, "carbohidratos": 42, "grasas": 22, "fibra": 4
-            },
-            "tags": ["venezolano", "colombiano", "especial"]
-        }
-    ]
+    "informacion_nutricional": {
+        "calorias": 750,
+        "proteinas": 48,
+        "carbohidratos": 55,
+        "grasas": 35,
+        "fibra": 5
+    },
+    "tiempo_preparacion": "40 min",
+    "dificultad": "Media"
 }
 
+alitas_bbq_y_papas_a_la_francesa_y_bastones_de_apio_o_zanahoria = {
+    "nombre": "Alitas BBQ + papas a la francesa + bastones de apio o zanahoria",
+    "ingredientes": {
+        "alitas_pollo": {
+            "cantidad": 450,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "papa_francesa": {
+            "cantidad": 150,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "zanahoria": {
+            "cantidad": 50,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "apio": {
+            "cantidad": 50,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "salsa_bbq": {
+            "cantidad": 40,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "paprika": {
+            "cantidad": 2,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "ajo_polvo": {
+            "cantidad": 3,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "aceite_vegetal": {
+            "cantidad": 20,
+            "unidad": "ml",
+            "tipo": "volumen"
+        },
+        "sal": {
+            "cantidad": 4,
+            "unidad": "g",
+            "tipo": "peso"
+        }
+    },
+    "preparacion": [
+        "Sazonar las alitas con sal, paprika y ajo en polvo.",
+        "Freír u hornear las alitas en aceite hasta que estén doradas y cocidas.",
+        "Bañar las alitas con salsa BBQ y cocer 5 min más.",
+        "Freír las papas a la francesa en aceite caliente hasta dorar. Escurrir.",
+        "Cortar zanahoria y apio en bastones.",
+        "Servir las alitas BBQ con las papas y los bastones vegetales."
+    ],
+    "informacion_nutricional": {
+        "calorias": 780,
+        "proteinas": 48,
+        "carbohidratos": 40,
+        "grasas": 45,
+        "fibra": 4
+    },
+    "tiempo_preparacion": "35 min",
+    "dificultad": "Media"
+}
 
-def get_receta_por_id(receta_id):
-    for categoria in RECETAS.values():
-        for r in categoria:
-            if r["id"] == receta_id:
-                return r
-    return None
+arroz_chaufa_de_pollo = {
+    "nombre": "Arroz chaufa de pollo",
+    "ingredientes": {
+        "arroz": {
+            "cantidad": 100,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "pechuga_pollo": {
+            "cantidad": 250,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "zanahoria": {
+            "cantidad": 50,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "pimenton": {
+            "cantidad": 50,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "salsa_soya": {
+            "cantidad": 15,
+            "unidad": "ml",
+            "tipo": "volumen"
+        },
+        "agua": {
+            "cantidad": 200,
+            "unidad": "ml",
+            "tipo": "volumen"
+        },
+        "aceite_vegetal": {
+            "cantidad": 15,
+            "unidad": "ml",
+            "tipo": "volumen"
+        },
+        "cebolla_larga": {
+            "cantidad": 20,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "jengibre": {
+            "cantidad": 2,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "ajo": {
+            "cantidad": 3,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "huevo": {
+            "cantidad": 50,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "sal": {
+            "cantidad": 2,
+            "unidad": "g",
+            "tipo": "peso"
+        }
+    },
+    "preparacion": [
+        "Cocer el arroz y dejar enfriar (o usar arroz del día anterior).",
+        "Cortar la pechuga en cubos pequeños. Sazonar con sal.",
+        "Batir el huevo y hacer una tortilla delgada. Cortar en tiras.",
+        "En un wok o sartén grande, saltear cebolla larga, ajo y jengibre en aceite.",
+        "Agregar el pollo y saltear hasta dorar. Añadir zanahoria y pimentón en cubos.",
+        "Agregar el arroz, salsa de soya y las tiras de huevo. Saltear todo junto 3-4 min.",
+        "Servir caliente."
+    ],
+    "informacion_nutricional": {
+        "calorias": 650,
+        "proteinas": 45,
+        "carbohidratos": 65,
+        "grasas": 18,
+        "fibra": 3
+    },
+    "tiempo_preparacion": "30 min",
+    "dificultad": "Media"
+}
 
+arroz_con_pollo_con_zanahoria_pimenton_y_trozos_de_pechuga = {
+    "nombre": "Arroz con pollo con zanahoria, pimentón y trozos de pechuga",
+    "ingredientes": {
+        "arroz": {
+            "cantidad": 100,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "pechuga_pollo": {
+            "cantidad": 250,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "zanahoria": {
+            "cantidad": 50,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "pimenton": {
+            "cantidad": 50,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "agua": {
+            "cantidad": 200,
+            "unidad": "ml",
+            "tipo": "volumen"
+        },
+        "aceite_vegetal": {
+            "cantidad": 15,
+            "unidad": "ml",
+            "tipo": "volumen"
+        },
+        "cebolla": {
+            "cantidad": 30,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "ajo": {
+            "cantidad": 5,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "color": {
+            "cantidad": 2,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "sal": {
+            "cantidad": 4,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "pasta_tomate": {
+            "cantidad": 15,
+            "unidad": "g",
+            "tipo": "peso"
+        }
+    },
+    "preparacion": [
+        "Sofreír cebolla y ajo en aceite. Agregar la pechuga en cubos y dorar.",
+        "Agregar arroz, zanahoria y pimentón picados. Mezclar.",
+        "Añadir agua o caldo de pollo, pasta de tomate, color y sal.",
+        "Cocer tapado 18-20 min hasta que el arroz esté listo.",
+        "Servir caliente."
+    ],
+    "informacion_nutricional": {
+        "calorias": 680,
+        "proteinas": 48,
+        "carbohidratos": 70,
+        "grasas": 18,
+        "fibra": 4
+    },
+    "tiempo_preparacion": "35 min",
+    "dificultad": "Media"
+}
 
-def get_todas_recetas():
-    return [r for cat in RECETAS.values() for r in cat]
+burrito_de_carne_asada = {
+    "nombre": "Burrito de carne asada",
+    "ingredientes": {
+        "tortilla_grande": {
+            "cantidad": 100,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "carne_res": {
+            "cantidad": 200,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "cebolla": {
+            "cantidad": 25,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "pimenton": {
+            "cantidad": 25,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "salsa_bbq": {
+            "cantidad": 30,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "aceite_vegetal": {
+            "cantidad": 10,
+            "unidad": "ml",
+            "tipo": "volumen"
+        },
+        "paprika": {
+            "cantidad": 2,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "sal": {
+            "cantidad": 3,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "comino": {
+            "cantidad": 1,
+            "unidad": "g",
+            "tipo": "peso"
+        }
+    },
+    "preparacion": [
+        "Cortar la carne de res en tiras. Sazonar con sal, paprika y comino.",
+        "Saltear la carne en aceite vegetal hasta dorar. Reservar.",
+        "En el mismo sartén, saltear cebolla y pimentón en tiras.",
+        "Calentar las tortillas. Armar los burritos: tortilla, carne, vegetales salteados y salsa BBQ.",
+        "Enrollar y servir."
+    ],
+    "informacion_nutricional": {
+        "calorias": 520,
+        "proteinas": 34,
+        "carbohidratos": 38,
+        "grasas": 24,
+        "fibra": 3
+    },
+    "tiempo_preparacion": "20 min",
+    "dificultad": "Facil"
+}
+
+burrito_de_pollo_con_queso = {
+    "nombre": "Burrito de pollo con queso",
+    "ingredientes": {
+        "tortilla_grande": {
+            "cantidad": 100,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "pollo_desmechado": {
+            "cantidad": 200,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "queso_mozzarella": {
+            "cantidad": 40,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "aceite_vegetal": {
+            "cantidad": 10,
+            "unidad": "ml",
+            "tipo": "volumen"
+        },
+        "cebolla": {
+            "cantidad": 20,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "sal": {
+            "cantidad": 2,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "pimienta": {
+            "cantidad": 1,
+            "unidad": "g",
+            "tipo": "peso"
+        }
+    },
+    "preparacion": [
+        "Calentar el pollo desmechado en un sartén con aceite, cebolla, sal y pimienta.",
+        "Calentar las tortillas en un sartén seco.",
+        "Armar los burritos: tortilla, pollo y queso mozzarella rallado.",
+        "Enrollar y servir caliente."
+    ],
+    "informacion_nutricional": {
+        "calorias": 480,
+        "proteinas": 34,
+        "carbohidratos": 35,
+        "grasas": 22,
+        "fibra": 2
+    },
+    "tiempo_preparacion": "15 min",
+    "dificultad": "Facil"
+}
+
+carne_de_cerdo_asada_y_papa_criolla_y_zucchini_salteado = {
+    "nombre": "Carne de cerdo asada + papa criolla + zucchini salteado",
+    "ingredientes": {
+        "carne_cerdo": {
+            "cantidad": 300,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "papa_criolla": {
+            "cantidad": 200,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "zucchini": {
+            "cantidad": 100,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "aceite_oliva": {
+            "cantidad": 20,
+            "unidad": "ml",
+            "tipo": "volumen"
+        },
+        "oregano": {
+            "cantidad": 2,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "ajo": {
+            "cantidad": 4,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "sal": {
+            "cantidad": 4,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "pimienta": {
+            "cantidad": 2,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "limon": {
+            "cantidad": 10,
+            "unidad": "ml",
+            "tipo": "volumen"
+        }
+    },
+    "preparacion": [
+        "Marinar la carne de cerdo con jugo de limón, ajo, orégano, sal y pimienta.",
+        "Asar la carne en un sartén con aceite de oliva, 6-7 min por lado.",
+        "Pelar y hervir o freír las papas criollas.",
+        "Cortar el zucchini en rodajas y saltear en aceite de oliva con sal.",
+        "Servir la carne con las papas y el zucchini."
+    ],
+    "informacion_nutricional": {
+        "calorias": 720,
+        "proteinas": 48,
+        "carbohidratos": 40,
+        "grasas": 38,
+        "fibra": 5
+    },
+    "tiempo_preparacion": "35 min",
+    "dificultad": "Media"
+}
+
+carne_de_res_asada_y_arroz_y_platano_maduro = {
+    "nombre": "Carne de res asada + arroz + plátano maduro",
+    "ingredientes": {
+        "carne_res": {
+            "cantidad": 300,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "arroz": {
+            "cantidad": 80,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "platano_maduro": {
+            "cantidad": 150,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "aceite_vegetal": {
+            "cantidad": 25,
+            "unidad": "ml",
+            "tipo": "volumen"
+        },
+        "cebolla_larga": {
+            "cantidad": 15,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "ajo": {
+            "cantidad": 5,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "sal": {
+            "cantidad": 5,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "pimienta": {
+            "cantidad": 1,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "agua": {
+            "cantidad": 160,
+            "unidad": "ml",
+            "tipo": "volumen"
+        }
+    },
+    "preparacion": [
+        "Sazonar la carne de res con sal, pimienta y ajo machacado.",
+        "Asar la carne en un sartén con 10ml de aceite vegetal, 5 min por lado.",
+        "En otra olla, sofreír cebolla larga en 15ml de aceite, agregar arroz y agua (160ml). Cocer 15 min.",
+        "Pelar y cortar el plátano maduro en rodajas. Freír en aceite hasta dorar.",
+        "Servir la carne en tiras con el arroz y el plátano maduro."
+    ],
+    "informacion_nutricional": {
+        "calorias": 780,
+        "proteinas": 52,
+        "carbohidratos": 85,
+        "grasas": 22,
+        "fibra": 3
+    },
+    "tiempo_preparacion": "35 min",
+    "dificultad": "Media"
+}
+
+chicharron_crocante_y_patacon_de_platano_verde_y_pico_de_gallo = {
+    "nombre": "Chicharrón crocante + patacón de plátano verde + pico de gallo",
+    "ingredientes": {
+        "tocino": {
+            "cantidad": 250,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "platano_verde": {
+            "cantidad": 200,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "tomate": {
+            "cantidad": 80,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "cebolla": {
+            "cantidad": 30,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "cilantro": {
+            "cantidad": 10,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "limon": {
+            "cantidad": 15,
+            "unidad": "ml",
+            "tipo": "volumen"
+        },
+        "aceite_vegetal": {
+            "cantidad": 50,
+            "unidad": "ml",
+            "tipo": "volumen"
+        },
+        "sal": {
+            "cantidad": 4,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "bicarbonato": {
+            "cantidad": 2,
+            "unidad": "g",
+            "tipo": "peso"
+        }
+    },
+    "preparacion": [
+        "Cortar el tocino en trozos. Frotar con bicarbonato y sal. Reservar 10 min.",
+        "Freír el tocino en una sartén a fuego medio hasta que esté crocante. Escurrir.",
+        "Pelar el plátano verde y cortar en rodajas gruesas. Freír en aceite caliente.",
+        "Aplastar cada rodaja con un pataconera o un plato para formar los patacones.",
+        "Freír los patacones nuevamente hasta dorar. Escurrir y salar.",
+        "Preparar pico de gallo: mezclar tomate, cebolla y cilantro picados con jugo de limón y sal.",
+        "Servir el chicharrón con los patacones y el pico de gallo."
+    ],
+    "informacion_nutricional": {
+        "calorias": 820,
+        "proteinas": 30,
+        "carbohidratos": 45,
+        "grasas": 58,
+        "fibra": 3
+    },
+    "tiempo_preparacion": "35 min",
+    "dificultad": "Media"
+}
+
+chorizos_con_pan = {
+    "nombre": "Chorizos con pan",
+    "ingredientes": {
+        "chorizo": {
+            "cantidad": 160,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "pan_tajado": {
+            "cantidad": 120,
+            "unidad": "g",
+            "tipo": "peso"
+        }
+    },
+    "preparacion": [
+        "Asar los chorizos en un sartén con un poco de agua o aceite hasta que estén cocidos.",
+        "Cortar los chorizos en rodajas o servir enteros.",
+        "Servir los chorizos con pan tajado o francés."
+    ],
+    "informacion_nutricional": {
+        "calorias": 520,
+        "proteinas": 24,
+        "carbohidratos": 35,
+        "grasas": 30,
+        "fibra": 1
+    },
+    "tiempo_preparacion": "10 min",
+    "dificultad": "Facil"
+}
+
+costilla_bbq_y_papas_a_la_francesa_y_coleslaw_ligera = {
+    "nombre": "Costilla BBQ + papas a la francesa + coleslaw ligera",
+    "ingredientes": {
+        "costilla_cerdo": {
+            "cantidad": 350,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "papa_francesa": {
+            "cantidad": 150,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "repollo": {
+            "cantidad": 100,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "zanahoria": {
+            "cantidad": 50,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "mayonesa": {
+            "cantidad": 30,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "vinagre_blanco": {
+            "cantidad": 5,
+            "unidad": "ml",
+            "tipo": "volumen"
+        },
+        "salsa_bbq": {
+            "cantidad": 40,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "aceite_vegetal": {
+            "cantidad": 20,
+            "unidad": "ml",
+            "tipo": "volumen"
+        },
+        "ajo": {
+            "cantidad": 3,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "sal": {
+            "cantidad": 3,
+            "unidad": "g",
+            "tipo": "peso"
+        }
+    },
+    "preparacion": [
+        "Sazonar las costillas con sal y ajo. Untar con salsa BBQ.",
+        "Asar las costillas en un sartén o parrilla con aceite, 8-10 min por lado.",
+        "Freír las papas a la francesa en aceite caliente hasta dorar. Escurrir.",
+        "Preparar coleslaw: mezclar repollo y zanahoria rallados con mayonesa, vinagre y sal.",
+        "Servir las costillas con las papas y la coleslaw."
+    ],
+    "informacion_nutricional": {
+        "calorias": 780,
+        "proteinas": 42,
+        "carbohidratos": 50,
+        "grasas": 45,
+        "fibra": 4
+    },
+    "tiempo_preparacion": "35 min",
+    "dificultad": "Media"
+}
+
+empanadas_de_carne = {
+    "nombre": "Empanadas de carne",
+    "ingredientes": {
+        "masa_empanadas": {
+            "cantidad": 150,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "carne_molida": {
+            "cantidad": 150,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "papa_pastusa": {
+            "cantidad": 50,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "aceite_vegetal": {
+            "cantidad": 50,
+            "unidad": "ml",
+            "tipo": "volumen"
+        },
+        "tomate": {
+            "cantidad": 30,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "cebolla": {
+            "cantidad": 30,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "comino": {
+            "cantidad": 1,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "color": {
+            "cantidad": 1,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "sal": {
+            "cantidad": 3,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "ajo": {
+            "cantidad": 2,
+            "unidad": "g",
+            "tipo": "peso"
+        }
+    },
+    "preparacion": [
+        "Preparar el guiso: sofreír cebolla y tomate picados con ajo, comino, color y sal.",
+        "Agregar la carne molida y la papa en cubos pequeños. Cocer hasta que la papa esté blanda.",
+        "Rellenar los discos de masa con el guiso. Cerrar y sellar los bordes.",
+        "Freír las empanadas en aceite caliente hasta dorar por ambos lados.",
+        "Escurrir en papel absorbente y servir."
+    ],
+    "informacion_nutricional": {
+        "calorias": 580,
+        "proteinas": 28,
+        "carbohidratos": 45,
+        "grasas": 30,
+        "fibra": 3
+    },
+    "tiempo_preparacion": "30 min",
+    "dificultad": "Media"
+}
+
+empanadas_de_pollo = {
+    "nombre": "Empanadas de pollo",
+    "ingredientes": {
+        "masa_empanadas": {
+            "cantidad": 150,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "pollo_desmechado": {
+            "cantidad": 150,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "cebolla": {
+            "cantidad": 20,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "tomate": {
+            "cantidad": 20,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "aceite_vegetal": {
+            "cantidad": 50,
+            "unidad": "ml",
+            "tipo": "volumen"
+        },
+        "sal": {
+            "cantidad": 2,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "color": {
+            "cantidad": 1,
+            "unidad": "g",
+            "tipo": "peso"
+        }
+    },
+    "preparacion": [
+        "Preparar el guiso: sofreír cebolla y tomate picados con sal y color.",
+        "Agregar el pollo desmechado y mezclar bien.",
+        "Rellenar los discos de masa con el guiso de pollo. Cerrar y sellar los bordes.",
+        "Freír las empanadas en aceite caliente hasta dorar por ambos lados.",
+        "Escurrir en papel absorbente y servir."
+    ],
+    "informacion_nutricional": {
+        "calorias": 520,
+        "proteinas": 24,
+        "carbohidratos": 40,
+        "grasas": 28,
+        "fibra": 2
+    },
+    "tiempo_preparacion": "25 min",
+    "dificultad": "Media"
+}
+
+empanadas_de_queso = {
+    "nombre": "Empanadas de queso",
+    "ingredientes": {
+        "masa_empanadas": {
+            "cantidad": 150,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "queso_mozzarella": {
+            "cantidad": 150,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "aceite_vegetal": {
+            "cantidad": 50,
+            "unidad": "ml",
+            "tipo": "volumen"
+        }
+    },
+    "preparacion": [
+        "Cortar el queso en tiras o cubos pequeños.",
+        "Rellenar los discos de masa con el queso. Cerrar y sellar los bordes.",
+        "Freír las empanadas en aceite caliente hasta dorar por ambos lados.",
+        "Escurrir en papel absorbente y servir calientes."
+    ],
+    "informacion_nutricional": {
+        "calorias": 560,
+        "proteinas": 22,
+        "carbohidratos": 35,
+        "grasas": 36,
+        "fibra": 1
+    },
+    "tiempo_preparacion": "20 min",
+    "dificultad": "Facil"
+}
+
+hamburguesa_clasica_con_papas_a_la_francesa = {
+    "nombre": "Hamburguesa clásica con papas a la francesa",
+    "ingredientes": {
+        "pan_hamburguesa": {
+            "cantidad": 120,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "carne_molida": {
+            "cantidad": 250,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "papa_francesa": {
+            "cantidad": 150,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "lechuga": {
+            "cantidad": 50,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "tomate": {
+            "cantidad": 50,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "aceite_vegetal": {
+            "cantidad": 30,
+            "unidad": "ml",
+            "tipo": "volumen"
+        },
+        "mostaza": {
+            "cantidad": 5,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "ajo_polvo": {
+            "cantidad": 2,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "sal": {
+            "cantidad": 3,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "pimienta": {
+            "cantidad": 1,
+            "unidad": "g",
+            "tipo": "peso"
+        }
+    },
+    "preparacion": [
+        "Sazonar la carne molida con sal, pimienta y ajo en polvo. Formar una hamburguesa.",
+        "Freír o asar la hamburguesa en un sartén con aceite, 5-6 min por lado.",
+        "Freír las papas a la francesa en aceite caliente hasta dorar. Escurrir.",
+        "Armar la hamburguesa: pan, mostaza, lechuga, tomate en rodajas y la carne.",
+        "Servir con las papas a la francesa."
+    ],
+    "informacion_nutricional": {
+        "calorias": 650,
+        "proteinas": 38,
+        "carbohidratos": 42,
+        "grasas": 32,
+        "fibra": 3
+    },
+    "tiempo_preparacion": "25 min",
+    "dificultad": "Media"
+}
+
+higado_encebollado_y_arroz_y_platano_maduro = {
+    "nombre": "Hígado encebollado + arroz + plátano maduro",
+    "ingredientes": {
+        "higado_res": {
+            "cantidad": 300,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "arroz": {
+            "cantidad": 80,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "platano_maduro": {
+            "cantidad": 150,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "cebolla": {
+            "cantidad": 80,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "aceite_vegetal": {
+            "cantidad": 25,
+            "unidad": "ml",
+            "tipo": "volumen"
+        },
+        "ajo": {
+            "cantidad": 5,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "comino": {
+            "cantidad": 1,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "sal": {
+            "cantidad": 4,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "pimienta": {
+            "cantidad": 1,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "agua": {
+            "cantidad": 160,
+            "unidad": "ml",
+            "tipo": "volumen"
+        }
+    },
+    "preparacion": [
+        "Cortar el hígado en tiras. Sazonar con sal, pimienta, comino y ajo.",
+        "En un sartén con aceite, saltear la cebolla en tiras hasta transparente.",
+        "Agregar el hígado y cocer 5-7 min, moviendo constantemente.",
+        "En otra olla, sofreír arroz con un poco de aceite, agregar agua (160ml) y cocer 15 min.",
+        "Freír el plátano maduro en rodajas.",
+        "Servir el hígado encebollado con arroz y plátano."
+    ],
+    "informacion_nutricional": {
+        "calorias": 700,
+        "proteinas": 50,
+        "carbohidratos": 70,
+        "grasas": 20,
+        "fibra": 3
+    },
+    "tiempo_preparacion": "30 min",
+    "dificultad": "Media"
+}
+
+lasana_de_carne_y_ensalada_caprese = {
+    "nombre": "Lasaña de carne + ensalada caprese",
+    "ingredientes": {
+        "lasagna_pasta": {
+            "cantidad": 150,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "carne_molida": {
+            "cantidad": 300,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "queso_mozzarella": {
+            "cantidad": 100,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "tomate": {
+            "cantidad": 100,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "queso_mozzarella_ensalada": {
+            "cantidad": 80,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "albahaca": {
+            "cantidad": 10,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "aceite_oliva": {
+            "cantidad": 15,
+            "unidad": "ml",
+            "tipo": "volumen"
+        },
+        "vinagre_balsamico": {
+            "cantidad": 10,
+            "unidad": "ml",
+            "tipo": "volumen"
+        },
+        "pasta_tomate": {
+            "cantidad": 150,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "cebolla": {
+            "cantidad": 30,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "ajo": {
+            "cantidad": 4,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "sal": {
+            "cantidad": 4,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "oregano": {
+            "cantidad": 2,
+            "unidad": "g",
+            "tipo": "peso"
+        }
+    },
+    "preparacion": [
+        "Precalentar horno a 180°C.",
+        "Sofreír cebolla y ajo. Agregar carne molida y dorar.",
+        "Añadir puré de tomate, orégano y sal. Cocer 10 min.",
+        "En una fuente, alternar capas de pasta pre-cocida, salsa de carne y queso mozzarella.",
+        "Hornear 25-30 min hasta que el queso se derrita y gratine.",
+        "Preparar ensalada caprese: rodajas de tomate y mozzarella con albahaca, aceite de oliva y balsámico.",
+        "Servir la lasaña con la ensalada caprese."
+    ],
+    "informacion_nutricional": {
+        "calorias": 850,
+        "proteinas": 52,
+        "carbohidratos": 55,
+        "grasas": 42,
+        "fibra": 5
+    },
+    "tiempo_preparacion": "45 min",
+    "dificultad": "Media"
+}
+
+muslos_de_pollo_al_horno_y_papa_criolla_dorada_y_calabacin_y_pimenton_salteados = {
+    "nombre": "Muslos de pollo al horno + papa criolla dorada + calabacín y pimentón salteados",
+    "ingredientes": {
+        "muslo_pollo": {
+            "cantidad": 400,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "papa_criolla": {
+            "cantidad": 200,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "calabacin": {
+            "cantidad": 100,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "pimenton": {
+            "cantidad": 50,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "aceite_oliva": {
+            "cantidad": 20,
+            "unidad": "ml",
+            "tipo": "volumen"
+        },
+        "tomillo": {
+            "cantidad": 2,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "ajo": {
+            "cantidad": 5,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "sal": {
+            "cantidad": 5,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "pimienta": {
+            "cantidad": 2,
+            "unidad": "g",
+            "tipo": "peso"
+        }
+    },
+    "preparacion": [
+        "Precalentar horno a 200°C.",
+        "Sazonar los muslos de pollo con sal, pimienta, tomillo, ajo y aceite de oliva.",
+        "Pelar y cortar las papas criollas en mitades. Sazonar con sal y aceite.",
+        "Colocar pollo y papas en bandeja para horno. Hornear 30-35 min.",
+        "Cortar calabacín y pimentón en tiras. Saltear en un sartén con aceite de oliva, sal y pimienta.",
+        "Servir el pollo con las papas y los vegetales salteados."
+    ],
+    "informacion_nutricional": {
+        "calorias": 750,
+        "proteinas": 52,
+        "carbohidratos": 40,
+        "grasas": 38,
+        "fibra": 5
+    },
+    "tiempo_preparacion": "45 min",
+    "dificultad": "Media"
+}
+
+pandebonos = {
+    "nombre": "Pandebonos",
+    "ingredientes": {
+        "pandebonos": {
+            "cantidad": 200,
+            "unidad": "g",
+            "tipo": "peso"
+        }
+    },
+    "preparacion": [
+        "Precalentar el horno según las instrucciones del paquete de pandebonos.",
+        "Colocar los pandebonos en una bandeja para horno.",
+        "Hornear hasta que estén dorados y esponjosos.",
+        "Servir calientes."
+    ],
+    "informacion_nutricional": {
+        "calorias": 420,
+        "proteinas": 8,
+        "carbohidratos": 50,
+        "grasas": 20,
+        "fibra": 2
+    },
+    "tiempo_preparacion": "15 min",
+    "dificultad": "Facil"
+}
+
+pasta_corta_con_carne_de_cerdo_y_calabacin = {
+    "nombre": "Pasta corta con carne de cerdo y calabacín",
+    "ingredientes": {
+        "pasta_corta": {
+            "cantidad": 120,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "carne_cerdo": {
+            "cantidad": 250,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "calabacin": {
+            "cantidad": 100,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "crema_leche": {
+            "cantidad": 50,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "ajo": {
+            "cantidad": 4,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "cebolla": {
+            "cantidad": 30,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "aceite_vegetal": {
+            "cantidad": 15,
+            "unidad": "ml",
+            "tipo": "volumen"
+        },
+        "sal": {
+            "cantidad": 4,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "pimienta": {
+            "cantidad": 1,
+            "unidad": "g",
+            "tipo": "peso"
+        }
+    },
+    "preparacion": [
+        "Cocer la pasta en agua con sal según instrucciones. Escurrir.",
+        "Cortar la carne de cerdo en cubos pequeños. Sazonar con sal y pimienta.",
+        "Sofreír cebolla y ajo en aceite. Agregar la carne y dorar.",
+        "Añadir el calabacín en cubos y saltear 3-4 min.",
+        "Agregar la crema de leche y cocer 2 min. Mezclar con la pasta.",
+        "Servir caliente."
+    ],
+    "informacion_nutricional": {
+        "calorias": 680,
+        "proteinas": 42,
+        "carbohidratos": 55,
+        "grasas": 28,
+        "fibra": 4
+    },
+    "tiempo_preparacion": "30 min",
+    "dificultad": "Media"
+}
+
+pasta_larga_con_carne_desmechada_pimenton_y_queso = {
+    "nombre": "Pasta larga con carne desmechada, pimentón y queso",
+    "ingredientes": {
+        "pasta_larga": {
+            "cantidad": 120,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "carne_mechar": {
+            "cantidad": 250,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "pimenton": {
+            "cantidad": 50,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "queso_mozzarella": {
+            "cantidad": 30,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "pasta_tomate": {
+            "cantidad": 50,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "cebolla": {
+            "cantidad": 30,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "ajo": {
+            "cantidad": 4,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "aceite_vegetal": {
+            "cantidad": 15,
+            "unidad": "ml",
+            "tipo": "volumen"
+        },
+        "sal": {
+            "cantidad": 4,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "oregano": {
+            "cantidad": 1,
+            "unidad": "g",
+            "tipo": "peso"
+        }
+    },
+    "preparacion": [
+        "Cocer la pasta en agua con sal según instrucciones. Escurrir.",
+        "Sofreír cebolla y ajo en aceite. Agregar pimentón en tiras.",
+        "Añadir la carne desmechada y la pasta de tomate. Cocer 5 min.",
+        "Mezclar con la pasta cocida. Agregar orégano y queso rallado.",
+        "Servir caliente."
+    ],
+    "informacion_nutricional": {
+        "calorias": 680,
+        "proteinas": 45,
+        "carbohidratos": 65,
+        "grasas": 22,
+        "fibra": 4
+    },
+    "tiempo_preparacion": "30 min",
+    "dificultad": "Media"
+}
+
+pechuga_asada_y_papas_a_la_francesa_y_ensalada_cesar_sencilla = {
+    "nombre": "Pechuga asada + papas a la francesa + ensalada César sencilla",
+    "ingredientes": {
+        "pechuga_pollo": {
+            "cantidad": 300,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "papa_francesa": {
+            "cantidad": 200,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "lechuga": {
+            "cantidad": 100,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "crutones": {
+            "cantidad": 30,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "queso_parmesano": {
+            "cantidad": 15,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "salsa_cesar": {
+            "cantidad": 30,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "aceite_vegetal": {
+            "cantidad": 40,
+            "unidad": "ml",
+            "tipo": "volumen"
+        },
+        "ajo_polvo": {
+            "cantidad": 3,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "paprika": {
+            "cantidad": 2,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "sal": {
+            "cantidad": 4,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "pimienta": {
+            "cantidad": 1,
+            "unidad": "g",
+            "tipo": "peso"
+        }
+    },
+    "preparacion": [
+        "Sazonar la pechuga con sal, pimienta, ajo en polvo y paprika.",
+        "Asar la pechuga en un sartén con 15ml de aceite, 6-7 min por lado.",
+        "Freír las papas a la francesa en 25ml de aceite caliente hasta dorar. Escurrir.",
+        "Lavar y cortar la lechuga. Mezclar con crutones, parmesano y salsa César.",
+        "Servir la pechuga fileteada con las papas y la ensalada."
+    ],
+    "informacion_nutricional": {
+        "calorias": 720,
+        "proteinas": 55,
+        "carbohidratos": 45,
+        "grasas": 32,
+        "fibra": 4
+    },
+    "tiempo_preparacion": "30 min",
+    "dificultad": "Media"
+}
+
+perro_caliente = {
+    "nombre": "Perro caliente",
+    "ingredientes": {
+        "pan_perro": {
+            "cantidad": 120,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "salchichas": {
+            "cantidad": 100,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "ripio_papa": {
+            "cantidad": 30,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "salsa_bbq": {
+            "cantidad": 15,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "mayonesa": {
+            "cantidad": 15,
+            "unidad": "g",
+            "tipo": "peso"
+        }
+    },
+    "preparacion": [
+        "Hervir o asar las salchichas en un sartén con un poco de agua o aceite.",
+        "Abrir el pan de perro caliente y calentar ligeramente.",
+        "Colocar la salchicha en el pan. Agregar ripio de papa.",
+        "Añadir salsa BBQ y mayonesa al gusto. Servir."
+    ],
+    "informacion_nutricional": {
+        "calorias": 450,
+        "proteinas": 16,
+        "carbohidratos": 40,
+        "grasas": 24,
+        "fibra": 1
+    },
+    "tiempo_preparacion": "10 min",
+    "dificultad": "Facil"
+}
+
+salchichas_a_la_plancha_con_arepa = {
+    "nombre": "Salchichas a la plancha con arepa",
+    "ingredientes": {
+        "salchichas": {
+            "cantidad": 100,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "arepa": {
+            "cantidad": 200,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "mantequilla": {
+            "cantidad": 10,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "aceite_vegetal": {
+            "cantidad": 5,
+            "unidad": "ml",
+            "tipo": "volumen"
+        }
+    },
+    "preparacion": [
+        "Cortar las salchichas en rodajas o dejar enteras.",
+        "Freír las salchichas en un sartén con aceite vegetal.",
+        "Calentar las arepas en un sartén con mantequilla.",
+        "Servir las salchichas con las arepas."
+    ],
+    "informacion_nutricional": {
+        "calorias": 480,
+        "proteinas": 18,
+        "carbohidratos": 45,
+        "grasas": 26,
+        "fibra": 2
+    },
+    "tiempo_preparacion": "10 min",
+    "dificultad": "Facil"
+}
+
+sandwich_de_pollo_con_queso_mozzarella = {
+    "nombre": "Sándwich de pollo con queso mozzarella",
+    "ingredientes": {
+        "pan_tajado": {
+            "cantidad": 120,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "pollo_desmechado": {
+            "cantidad": 200,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "queso_mozzarella": {
+            "cantidad": 40,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "tomate": {
+            "cantidad": 50,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "lechuga": {
+            "cantidad": 30,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "mayonesa": {
+            "cantidad": 15,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "cebolla": {
+            "cantidad": 20,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "ajo": {
+            "cantidad": 3,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "sal": {
+            "cantidad": 2,
+            "unidad": "g",
+            "tipo": "peso"
+        }
+    },
+    "preparacion": [
+        "Hervir el pollo con cebolla, ajo y sal hasta que esté cocido. Desmechar.",
+        "Tostar ligeramente el pan tajado.",
+        "Armar el sándwich: pan, mayonesa, pollo desmechado, queso mozzarella, tomate en rodajas y lechuga.",
+        "Servir inmediatamente."
+    ],
+    "informacion_nutricional": {
+        "calorias": 520,
+        "proteinas": 38,
+        "carbohidratos": 45,
+        "grasas": 18,
+        "fibra": 3
+    },
+    "tiempo_preparacion": "20 min",
+    "dificultad": "Facil"
+}
+
+sandwich_de_queso_tomate_y_aguacate = {
+    "nombre": "Sándwich de queso, tomate y aguacate",
+    "ingredientes": {
+        "pan_tajado": {
+            "cantidad": 120,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "queso_mozzarella": {
+            "cantidad": 60,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "tomate": {
+            "cantidad": 60,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "aguacate": {
+            "cantidad": 80,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "aceite_oliva": {
+            "cantidad": 5,
+            "unidad": "ml",
+            "tipo": "volumen"
+        },
+        "sal": {
+            "cantidad": 1,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "pimienta": {
+            "cantidad": 1,
+            "unidad": "g",
+            "tipo": "peso"
+        }
+    },
+    "preparacion": [
+        "Tostar ligeramente el pan tajado.",
+        "Cortar el queso, tomate y aguacate en rodajas.",
+        "Armar el sándwich: pan, queso, tomate, aguacate, sal, pimienta y un hilo de aceite de oliva.",
+        "Servir inmediatamente."
+    ],
+    "informacion_nutricional": {
+        "calorias": 480,
+        "proteinas": 22,
+        "carbohidratos": 38,
+        "grasas": 28,
+        "fibra": 5
+    },
+    "tiempo_preparacion": "10 min",
+    "dificultad": "Facil"
+}
+
+tortas_de_carne_con_arepa_y_coleslaw_clasica = {
+    "nombre": "Tortas de carne con arepa + coleslaw clásica",
+    "ingredientes": {
+        "carne_molida": {
+            "cantidad": 300,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "arepa": {
+            "cantidad": 200,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "repollo": {
+            "cantidad": 100,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "zanahoria": {
+            "cantidad": 50,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "manzana": {
+            "cantidad": 50,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "mayonesa": {
+            "cantidad": 15,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "mostaza": {
+            "cantidad": 5,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "vinagre_blanco": {
+            "cantidad": 10,
+            "unidad": "ml",
+            "tipo": "volumen"
+        },
+        "cebolla": {
+            "cantidad": 20,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "ajo": {
+            "cantidad": 3,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "comino": {
+            "cantidad": 1,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "aceite_vegetal": {
+            "cantidad": 15,
+            "unidad": "ml",
+            "tipo": "volumen"
+        },
+        "sal": {
+            "cantidad": 4,
+            "unidad": "g",
+            "tipo": "peso"
+        }
+    },
+    "preparacion": [
+        "Mezclar carne molida con cebolla rallada, ajo, comino y sal. Formar tortas.",
+        "Freír o asar las tortas en aceite vegetal, 5 min por lado.",
+        "Preparar coleslaw: mezclar repollo, zanahoria y manzana rallados.",
+        "Agregar mayonesa, mostaza y vinagre. Mezclar bien.",
+        "Servir las tortas de carne con arepa y coleslaw."
+    ],
+    "informacion_nutricional": {
+        "calorias": 720,
+        "proteinas": 45,
+        "carbohidratos": 55,
+        "grasas": 32,
+        "fibra": 6
+    },
+    "tiempo_preparacion": "30 min",
+    "dificultad": "Media"
+}
+
+tortilla_de_patatas = {
+    "nombre": "Tortilla de patatas",
+    "ingredientes": {
+        "huevo": {
+            "cantidad": 150,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "papa_pastusa": {
+            "cantidad": 200,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "cebolla": {
+            "cantidad": 50,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "aceite_vegetal": {
+            "cantidad": 30,
+            "unidad": "ml",
+            "tipo": "volumen"
+        },
+        "sal": {
+            "cantidad": 3,
+            "unidad": "g",
+            "tipo": "peso"
+        }
+    },
+    "preparacion": [
+        "Pelar y cortar las papas en rodajas finas. Cortar la cebolla en juliana.",
+        "Freír las papas y la cebolla en aceite vegetal hasta que estén blandas. Escurrir.",
+        "Batir los huevos con sal. Mezclar con las papas y cebolla fritas.",
+        "Verter la mezcla en un sartén con un poco de aceite. Cocer a fuego medio.",
+        "Voltear la tortilla cuando esté dorada por un lado. Cocer por el otro lado.",
+        "Servir caliente o a temperatura ambiente."
+    ],
+    "informacion_nutricional": {
+        "calorias": 480,
+        "proteinas": 22,
+        "carbohidratos": 30,
+        "grasas": 30,
+        "fibra": 3
+    },
+    "tiempo_preparacion": "25 min",
+    "dificultad": "Media"
+}
+
+wrap_de_carne_desmechada_con_pimenton = {
+    "nombre": "Wrap de carne desmechada con pimentón",
+    "ingredientes": {
+        "tortilla_grande": {
+            "cantidad": 100,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "carne_mechar": {
+            "cantidad": 200,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "pimenton": {
+            "cantidad": 50,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "cebolla": {
+            "cantidad": 30,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "aceite_vegetal": {
+            "cantidad": 10,
+            "unidad": "ml",
+            "tipo": "volumen"
+        },
+        "ajo": {
+            "cantidad": 2,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "sal": {
+            "cantidad": 2,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "comino": {
+            "cantidad": 1,
+            "unidad": "g",
+            "tipo": "peso"
+        }
+    },
+    "preparacion": [
+        "Calentar la carne desmechada en un sartén con aceite, ajo, comino y sal.",
+        "Saltear el pimentón y la cebolla en tiras.",
+        "Calentar las tortillas en un sartén seco.",
+        "Armar los wraps: tortilla, carne, pimentón y cebolla salteados.",
+        "Enrollar y servir."
+    ],
+    "informacion_nutricional": {
+        "calorias": 480,
+        "proteinas": 32,
+        "carbohidratos": 35,
+        "grasas": 22,
+        "fibra": 3
+    },
+    "tiempo_preparacion": "15 min",
+    "dificultad": "Facil"
+}
+
+wrap_de_pollo_con_lechuga_tomate_y_queso = {
+    "nombre": "Wrap de pollo con lechuga, tomate y queso",
+    "ingredientes": {
+        "tortilla_grande": {
+            "cantidad": 100,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "pollo_desmechado": {
+            "cantidad": 200,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "lechuga": {
+            "cantidad": 50,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "tomate": {
+            "cantidad": 60,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "queso_mozzarella": {
+            "cantidad": 40,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "aceite_vegetal": {
+            "cantidad": 10,
+            "unidad": "ml",
+            "tipo": "volumen"
+        },
+        "ajo_polvo": {
+            "cantidad": 2,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "sal": {
+            "cantidad": 2,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "pimienta": {
+            "cantidad": 1,
+            "unidad": "g",
+            "tipo": "peso"
+        }
+    },
+    "preparacion": [
+        "Calentar el pollo desmechado en un sartén con aceite, ajo en polvo, sal y pimienta.",
+        "Calentar la tortilla grande en un sartén seco.",
+        "Armar el wrap: tortilla, pollo, lechuga, tomate en rodajas y queso mozzarella.",
+        "Enrollar firmemente, cortar por la mitad y servir."
+    ],
+    "informacion_nutricional": {
+        "calorias": 480,
+        "proteinas": 32,
+        "carbohidratos": 35,
+        "grasas": 22,
+        "fibra": 4
+    },
+    "tiempo_preparacion": "15 min",
+    "dificultad": "Facil"
+}
+
+yogur_griego_con_banano_y_mango_y_chocolate = {
+    "nombre": "Yogur griego con Banano y Mango + Chocolate",
+    "ingredientes": {
+        "yogurt_griego": {
+            "cantidad": 66,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "banano": {
+            "cantidad": 50,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "mango": {
+            "cantidad": 50,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "arepa": {
+            "cantidad": 100,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "pan_tajado": {
+            "cantidad": 30,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "mantequilla": {
+            "cantidad": 5,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "chocolate_pastilla": {
+            "cantidad": 15,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "leche": {
+            "cantidad": 500,
+            "unidad": "ml",
+            "tipo": "volumen"
+        }
+    },
+    "preparacion": [
+        "Servir 33g de yogur griego para cada persona en un bowl.",
+        "Agregar 50g de Banano y 50g de Mango picados.",
+        "Para Jeick: 1 arepa de 100g con 5g de mantequilla.",
+        "Para Melis: 1 tajada de pan de 30g.",
+        "Preparar 2 tazas de Chocolate (250ml c/u) con 15g de Chocolate y leche caliente."
+    ],
+    "informacion_nutricional": {
+        "calorias": 480,
+        "proteinas": 18,
+        "carbohidratos": 65,
+        "grasas": 14,
+        "fibra": 4
+    },
+    "tiempo_preparacion": "15 min",
+    "dificultad": "Facil"
+}
+
+yogur_griego_con_banano_y_manzana_y_milo = {
+    "nombre": "Yogur griego con Banano y Manzana + Milo",
+    "ingredientes": {
+        "yogurt_griego": {
+            "cantidad": 66,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "banano": {
+            "cantidad": 50,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "manzana": {
+            "cantidad": 50,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "arepa": {
+            "cantidad": 100,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "pan_tajado": {
+            "cantidad": 30,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "mantequilla": {
+            "cantidad": 5,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "milo": {
+            "cantidad": 15,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "leche": {
+            "cantidad": 500,
+            "unidad": "ml",
+            "tipo": "volumen"
+        }
+    },
+    "preparacion": [
+        "Servir 33g de yogur griego para cada persona en un bowl.",
+        "Agregar 50g de Banano y 50g de Manzana picados.",
+        "Para Jeick: 1 arepa de 100g con 5g de mantequilla.",
+        "Para Melis: 1 tajada de pan de 30g.",
+        "Preparar 2 tazas de Milo (250ml c/u) con 15g de Milo y leche caliente."
+    ],
+    "informacion_nutricional": {
+        "calorias": 480,
+        "proteinas": 18,
+        "carbohidratos": 65,
+        "grasas": 14,
+        "fibra": 4
+    },
+    "tiempo_preparacion": "15 min",
+    "dificultad": "Facil"
+}
+
+yogur_griego_con_banano_y_papaya_y_chocolate = {
+    "nombre": "Yogur griego con Banano y Papaya + Chocolate",
+    "ingredientes": {
+        "yogurt_griego": {
+            "cantidad": 66,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "banano": {
+            "cantidad": 50,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "papaya": {
+            "cantidad": 50,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "arepa": {
+            "cantidad": 100,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "pan_tajado": {
+            "cantidad": 30,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "mantequilla": {
+            "cantidad": 5,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "chocolate_pastilla": {
+            "cantidad": 15,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "leche": {
+            "cantidad": 500,
+            "unidad": "ml",
+            "tipo": "volumen"
+        }
+    },
+    "preparacion": [
+        "Servir 33g de yogur griego para cada persona en un bowl.",
+        "Agregar 50g de Banano y 50g de Papaya picados.",
+        "Para Jeick: 1 arepa de 100g con 5g de mantequilla.",
+        "Para Melis: 1 tajada de pan de 30g.",
+        "Preparar 2 tazas de Chocolate (250ml c/u) con 15g de Chocolate y leche caliente."
+    ],
+    "informacion_nutricional": {
+        "calorias": 480,
+        "proteinas": 18,
+        "carbohidratos": 65,
+        "grasas": 14,
+        "fibra": 4
+    },
+    "tiempo_preparacion": "15 min",
+    "dificultad": "Facil"
+}
+
+yogur_griego_con_banano_y_pina_y_cafe = {
+    "nombre": "Yogur griego con Banano y Pina + Café",
+    "ingredientes": {
+        "yogurt_griego": {
+            "cantidad": 66,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "banano": {
+            "cantidad": 50,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "pina": {
+            "cantidad": 50,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "arepa": {
+            "cantidad": 100,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "pan_tajado": {
+            "cantidad": 30,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "mantequilla": {
+            "cantidad": 5,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "cafe": {
+            "cantidad": 15,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "leche": {
+            "cantidad": 500,
+            "unidad": "ml",
+            "tipo": "volumen"
+        }
+    },
+    "preparacion": [
+        "Servir 33g de yogur griego para cada persona en un bowl.",
+        "Agregar 50g de Banano y 50g de Pina picados.",
+        "Para Jeick: 1 arepa de 100g con 5g de mantequilla.",
+        "Para Melis: 1 tajada de pan de 30g.",
+        "Preparar 2 tazas de Café (250ml c/u) con 15g de Café y leche caliente."
+    ],
+    "informacion_nutricional": {
+        "calorias": 480,
+        "proteinas": 18,
+        "carbohidratos": 65,
+        "grasas": 14,
+        "fibra": 4
+    },
+    "tiempo_preparacion": "15 min",
+    "dificultad": "Facil"
+}
+
+yogur_griego_con_banano_y_uva_y_cafe = {
+    "nombre": "Yogur griego con Banano y Uva + Café",
+    "ingredientes": {
+        "yogurt_griego": {
+            "cantidad": 66,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "banano": {
+            "cantidad": 50,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "uva": {
+            "cantidad": 50,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "arepa": {
+            "cantidad": 100,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "pan_tajado": {
+            "cantidad": 30,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "mantequilla": {
+            "cantidad": 5,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "cafe": {
+            "cantidad": 15,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "leche": {
+            "cantidad": 500,
+            "unidad": "ml",
+            "tipo": "volumen"
+        }
+    },
+    "preparacion": [
+        "Servir 33g de yogur griego para cada persona en un bowl.",
+        "Agregar 50g de Banano y 50g de Uva picados.",
+        "Para Jeick: 1 arepa de 100g con 5g de mantequilla.",
+        "Para Melis: 1 tajada de pan de 30g.",
+        "Preparar 2 tazas de Café (250ml c/u) con 15g de Café y leche caliente."
+    ],
+    "informacion_nutricional": {
+        "calorias": 480,
+        "proteinas": 18,
+        "carbohidratos": 65,
+        "grasas": 14,
+        "fibra": 4
+    },
+    "tiempo_preparacion": "15 min",
+    "dificultad": "Facil"
+}
+
+yogur_griego_con_manzana_y_mango_y_chocolate = {
+    "nombre": "Yogur griego con Manzana y Mango + Chocolate",
+    "ingredientes": {
+        "yogurt_griego": {
+            "cantidad": 66,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "manzana": {
+            "cantidad": 50,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "mango": {
+            "cantidad": 50,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "arepa": {
+            "cantidad": 100,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "pan_tajado": {
+            "cantidad": 30,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "mantequilla": {
+            "cantidad": 5,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "chocolate_pastilla": {
+            "cantidad": 15,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "leche": {
+            "cantidad": 500,
+            "unidad": "ml",
+            "tipo": "volumen"
+        }
+    },
+    "preparacion": [
+        "Servir 33g de yogur griego para cada persona en un bowl.",
+        "Agregar 50g de Manzana y 50g de Mango picados.",
+        "Para Jeick: 1 arepa de 100g con 5g de mantequilla.",
+        "Para Melis: 1 tajada de pan de 30g.",
+        "Preparar 2 tazas de Chocolate (250ml c/u) con 15g de Chocolate y leche caliente."
+    ],
+    "informacion_nutricional": {
+        "calorias": 480,
+        "proteinas": 18,
+        "carbohidratos": 65,
+        "grasas": 14,
+        "fibra": 4
+    },
+    "tiempo_preparacion": "15 min",
+    "dificultad": "Facil"
+}
+
+yogur_griego_con_papaya_y_mango_y_milo = {
+    "nombre": "Yogur griego con Papaya y Mango + Milo",
+    "ingredientes": {
+        "yogurt_griego": {
+            "cantidad": 66,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "papaya": {
+            "cantidad": 50,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "mango": {
+            "cantidad": 50,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "arepa": {
+            "cantidad": 100,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "pan_tajado": {
+            "cantidad": 30,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "mantequilla": {
+            "cantidad": 5,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "milo": {
+            "cantidad": 15,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "leche": {
+            "cantidad": 500,
+            "unidad": "ml",
+            "tipo": "volumen"
+        }
+    },
+    "preparacion": [
+        "Servir 33g de yogur griego para cada persona en un bowl.",
+        "Agregar 50g de Papaya y 50g de Mango picados.",
+        "Para Jeick: 1 arepa de 100g con 5g de mantequilla.",
+        "Para Melis: 1 tajada de pan de 30g.",
+        "Preparar 2 tazas de Milo (250ml c/u) con 15g de Milo y leche caliente."
+    ],
+    "informacion_nutricional": {
+        "calorias": 480,
+        "proteinas": 18,
+        "carbohidratos": 65,
+        "grasas": 14,
+        "fibra": 4
+    },
+    "tiempo_preparacion": "15 min",
+    "dificultad": "Facil"
+}
+
+yogur_griego_con_papaya_y_manzana_y_cafe = {
+    "nombre": "Yogur griego con Papaya y Manzana + Café",
+    "ingredientes": {
+        "yogurt_griego": {
+            "cantidad": 66,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "papaya": {
+            "cantidad": 50,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "manzana": {
+            "cantidad": 50,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "arepa": {
+            "cantidad": 100,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "pan_tajado": {
+            "cantidad": 30,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "mantequilla": {
+            "cantidad": 5,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "cafe": {
+            "cantidad": 15,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "leche": {
+            "cantidad": 500,
+            "unidad": "ml",
+            "tipo": "volumen"
+        }
+    },
+    "preparacion": [
+        "Servir 33g de yogur griego para cada persona en un bowl.",
+        "Agregar 50g de Papaya y 50g de Manzana picados.",
+        "Para Jeick: 1 arepa de 100g con 5g de mantequilla.",
+        "Para Melis: 1 tajada de pan de 30g.",
+        "Preparar 2 tazas de Café (250ml c/u) con 15g de Café y leche caliente."
+    ],
+    "informacion_nutricional": {
+        "calorias": 480,
+        "proteinas": 18,
+        "carbohidratos": 65,
+        "grasas": 14,
+        "fibra": 4
+    },
+    "tiempo_preparacion": "15 min",
+    "dificultad": "Facil"
+}
+
+yogur_griego_con_papaya_y_uva_y_chocolate = {
+    "nombre": "Yogur griego con Papaya y Uva + Chocolate",
+    "ingredientes": {
+        "yogurt_griego": {
+            "cantidad": 66,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "papaya": {
+            "cantidad": 50,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "uva": {
+            "cantidad": 50,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "arepa": {
+            "cantidad": 100,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "pan_tajado": {
+            "cantidad": 30,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "mantequilla": {
+            "cantidad": 5,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "chocolate_pastilla": {
+            "cantidad": 15,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "leche": {
+            "cantidad": 500,
+            "unidad": "ml",
+            "tipo": "volumen"
+        }
+    },
+    "preparacion": [
+        "Servir 33g de yogur griego para cada persona en un bowl.",
+        "Agregar 50g de Papaya y 50g de Uva picados.",
+        "Para Jeick: 1 arepa de 100g con 5g de mantequilla.",
+        "Para Melis: 1 tajada de pan de 30g.",
+        "Preparar 2 tazas de Chocolate (250ml c/u) con 15g de Chocolate y leche caliente."
+    ],
+    "informacion_nutricional": {
+        "calorias": 480,
+        "proteinas": 18,
+        "carbohidratos": 65,
+        "grasas": 14,
+        "fibra": 4
+    },
+    "tiempo_preparacion": "15 min",
+    "dificultad": "Facil"
+}
+
+yogur_griego_con_pina_y_mango_y_milo = {
+    "nombre": "Yogur griego con Pina y Mango + Milo",
+    "ingredientes": {
+        "yogurt_griego": {
+            "cantidad": 66,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "pina": {
+            "cantidad": 50,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "mango": {
+            "cantidad": 50,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "arepa": {
+            "cantidad": 100,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "pan_tajado": {
+            "cantidad": 30,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "mantequilla": {
+            "cantidad": 5,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "milo": {
+            "cantidad": 15,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "leche": {
+            "cantidad": 500,
+            "unidad": "ml",
+            "tipo": "volumen"
+        }
+    },
+    "preparacion": [
+        "Servir 33g de yogur griego para cada persona en un bowl.",
+        "Agregar 50g de Pina y 50g de Mango picados.",
+        "Para Jeick: 1 arepa de 100g con 5g de mantequilla.",
+        "Para Melis: 1 tajada de pan de 30g.",
+        "Preparar 2 tazas de Milo (250ml c/u) con 15g de Milo y leche caliente."
+    ],
+    "informacion_nutricional": {
+        "calorias": 480,
+        "proteinas": 18,
+        "carbohidratos": 65,
+        "grasas": 14,
+        "fibra": 4
+    },
+    "tiempo_preparacion": "15 min",
+    "dificultad": "Facil"
+}
+
+yogur_griego_con_pina_y_manzana_y_cafe = {
+    "nombre": "Yogur griego con Pina y Manzana + Café",
+    "ingredientes": {
+        "yogurt_griego": {
+            "cantidad": 66,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "pina": {
+            "cantidad": 50,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "manzana": {
+            "cantidad": 50,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "arepa": {
+            "cantidad": 100,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "pan_tajado": {
+            "cantidad": 30,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "mantequilla": {
+            "cantidad": 5,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "cafe": {
+            "cantidad": 15,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "leche": {
+            "cantidad": 500,
+            "unidad": "ml",
+            "tipo": "volumen"
+        }
+    },
+    "preparacion": [
+        "Servir 33g de yogur griego para cada persona en un bowl.",
+        "Agregar 50g de Pina y 50g de Manzana picados.",
+        "Para Jeick: 1 arepa de 100g con 5g de mantequilla.",
+        "Para Melis: 1 tajada de pan de 30g.",
+        "Preparar 2 tazas de Café (250ml c/u) con 15g de Café y leche caliente."
+    ],
+    "informacion_nutricional": {
+        "calorias": 480,
+        "proteinas": 18,
+        "carbohidratos": 65,
+        "grasas": 14,
+        "fibra": 4
+    },
+    "tiempo_preparacion": "15 min",
+    "dificultad": "Facil"
+}
+
+yogur_griego_con_pina_y_uva_y_chocolate = {
+    "nombre": "Yogur griego con Pina y Uva + Chocolate",
+    "ingredientes": {
+        "yogurt_griego": {
+            "cantidad": 66,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "pina": {
+            "cantidad": 50,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "uva": {
+            "cantidad": 50,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "arepa": {
+            "cantidad": 100,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "pan_tajado": {
+            "cantidad": 30,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "mantequilla": {
+            "cantidad": 5,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "chocolate_pastilla": {
+            "cantidad": 15,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "leche": {
+            "cantidad": 500,
+            "unidad": "ml",
+            "tipo": "volumen"
+        }
+    },
+    "preparacion": [
+        "Servir 33g de yogur griego para cada persona en un bowl.",
+        "Agregar 50g de Pina y 50g de Uva picados.",
+        "Para Jeick: 1 arepa de 100g con 5g de mantequilla.",
+        "Para Melis: 1 tajada de pan de 30g.",
+        "Preparar 2 tazas de Chocolate (250ml c/u) con 15g de Chocolate y leche caliente."
+    ],
+    "informacion_nutricional": {
+        "calorias": 480,
+        "proteinas": 18,
+        "carbohidratos": 65,
+        "grasas": 14,
+        "fibra": 4
+    },
+    "tiempo_preparacion": "15 min",
+    "dificultad": "Facil"
+}
+
+yogur_griego_con_uva_y_mango_y_milo = {
+    "nombre": "Yogur griego con Uva y Mango + Milo",
+    "ingredientes": {
+        "yogurt_griego": {
+            "cantidad": 66,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "uva": {
+            "cantidad": 50,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "mango": {
+            "cantidad": 50,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "arepa": {
+            "cantidad": 100,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "pan_tajado": {
+            "cantidad": 30,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "mantequilla": {
+            "cantidad": 5,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "milo": {
+            "cantidad": 15,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "leche": {
+            "cantidad": 500,
+            "unidad": "ml",
+            "tipo": "volumen"
+        }
+    },
+    "preparacion": [
+        "Servir 33g de yogur griego para cada persona en un bowl.",
+        "Agregar 50g de Uva y 50g de Mango picados.",
+        "Para Jeick: 1 arepa de 100g con 5g de mantequilla.",
+        "Para Melis: 1 tajada de pan de 30g.",
+        "Preparar 2 tazas de Milo (250ml c/u) con 15g de Milo y leche caliente."
+    ],
+    "informacion_nutricional": {
+        "calorias": 480,
+        "proteinas": 18,
+        "carbohidratos": 65,
+        "grasas": 14,
+        "fibra": 4
+    },
+    "tiempo_preparacion": "15 min",
+    "dificultad": "Facil"
+}
+
+yogur_griego_con_manzana_y_uva_y_waffles_con_miel_y_cafe = {
+    "nombre": "Yogur griego con manzana y uva + Waffles con miel + Café",
+    "ingredientes": {
+        "yogurt_griego": {
+            "cantidad": 66,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "manzana": {
+            "cantidad": 50,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "uva": {
+            "cantidad": 50,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "waffles": {
+            "cantidad": 150,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "miel": {
+            "cantidad": 30,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "cafe": {
+            "cantidad": 15,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "leche": {
+            "cantidad": 500,
+            "unidad": "ml",
+            "tipo": "volumen"
+        }
+    },
+    "preparacion": [
+        "Servir 33g de yogur griego para cada persona en un bowl.",
+        "Agregar 50g de manzana y 50g de uva picados.",
+        "Calentar los waffles y servir con miel o sirope.",
+        "Nota: hoy no se usa arepa ni pan (desayuno especial de sábado).",
+        "Preparar 2 tazas de café (250ml c/u) con 15g de café y leche caliente."
+    ],
+    "informacion_nutricional": {
+        "calorias": 520,
+        "proteinas": 16,
+        "carbohidratos": 75,
+        "grasas": 18,
+        "fibra": 3
+    },
+    "tiempo_preparacion": "15 min",
+    "dificultad": "Facil"
+}
+
+yogur_griego_con_pina_y_papaya_y_waffles_con_miel_y_milo = {
+    "nombre": "Yogur griego con piña y papaya + Waffles con miel + Milo",
+    "ingredientes": {
+        "yogurt_griego": {
+            "cantidad": 66,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "pina": {
+            "cantidad": 50,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "papaya": {
+            "cantidad": 50,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "waffles": {
+            "cantidad": 150,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "miel": {
+            "cantidad": 30,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "milo": {
+            "cantidad": 15,
+            "unidad": "g",
+            "tipo": "peso"
+        },
+        "leche": {
+            "cantidad": 500,
+            "unidad": "ml",
+            "tipo": "volumen"
+        }
+    },
+    "preparacion": [
+        "Servir 33g de yogur griego para cada persona en un bowl.",
+        "Agregar 50g de piña y 50g de papaya picados.",
+        "Calentar los waffles y servir con miel o sirope.",
+        "Nota: hoy no se usa arepa ni pan (desayuno especial de sábado).",
+        "Preparar 2 tazas de Milo (250ml c/u) con 15g de Milo y leche caliente."
+    ],
+    "informacion_nutricional": {
+        "calorias": 520,
+        "proteinas": 16,
+        "carbohidratos": 75,
+        "grasas": 18,
+        "fibra": 3
+    },
+    "tiempo_preparacion": "15 min",
+    "dificultad": "Facil"
+}
+
+# Lista de todas las recetas disponibles
+__all__ = [
+    "albondigas_en_salsa_y_pure_de_papa",
+    "alitas_bbq_y_papas_a_la_francesa_y_bastones_de_apio_o_zanahoria",
+    "arroz_chaufa_de_pollo",
+    "arroz_con_pollo_con_zanahoria_pimenton_y_trozos_de_pechuga",
+    "burrito_de_carne_asada",
+    "burrito_de_pollo_con_queso",
+    "carne_de_cerdo_asada_y_papa_criolla_y_zucchini_salteado",
+    "carne_de_res_asada_y_arroz_y_platano_maduro",
+    "chicharron_crocante_y_patacon_de_platano_verde_y_pico_de_gallo",
+    "chorizos_con_pan",
+    "costilla_bbq_y_papas_a_la_francesa_y_coleslaw_ligera",
+    "empanadas_de_carne",
+    "empanadas_de_pollo",
+    "empanadas_de_queso",
+    "hamburguesa_clasica_con_papas_a_la_francesa",
+    "higado_encebollado_y_arroz_y_platano_maduro",
+    "lasana_de_carne_y_ensalada_caprese",
+    "muslos_de_pollo_al_horno_y_papa_criolla_dorada_y_calabacin_y_pimenton_salteados",
+    "pandebonos",
+    "pasta_corta_con_carne_de_cerdo_y_calabacin",
+    "pasta_larga_con_carne_desmechada_pimenton_y_queso",
+    "pechuga_asada_y_papas_a_la_francesa_y_ensalada_cesar_sencilla",
+    "perro_caliente",
+    "salchichas_a_la_plancha_con_arepa",
+    "sandwich_de_pollo_con_queso_mozzarella",
+    "sandwich_de_queso_tomate_y_aguacate",
+    "tortas_de_carne_con_arepa_y_coleslaw_clasica",
+    "tortilla_de_patatas",
+    "wrap_de_carne_desmechada_con_pimenton",
+    "wrap_de_pollo_con_lechuga_tomate_y_queso",
+    "yogur_griego_con_banano_y_mango_y_chocolate",
+    "yogur_griego_con_banano_y_manzana_y_milo",
+    "yogur_griego_con_banano_y_papaya_y_chocolate",
+    "yogur_griego_con_banano_y_pina_y_cafe",
+    "yogur_griego_con_banano_y_uva_y_cafe",
+    "yogur_griego_con_manzana_y_mango_y_chocolate",
+    "yogur_griego_con_papaya_y_mango_y_milo",
+    "yogur_griego_con_papaya_y_manzana_y_cafe",
+    "yogur_griego_con_papaya_y_uva_y_chocolate",
+    "yogur_griego_con_pina_y_mango_y_milo",
+    "yogur_griego_con_pina_y_manzana_y_cafe",
+    "yogur_griego_con_pina_y_uva_y_chocolate",
+    "yogur_griego_con_uva_y_mango_y_milo",
+    "yogur_griego_con_manzana_y_uva_y_waffles_con_miel_y_cafe",
+    "yogur_griego_con_pina_y_papaya_y_waffles_con_miel_y_milo",
+]
