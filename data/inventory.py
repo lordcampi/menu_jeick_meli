@@ -22,12 +22,14 @@ class InventoryManager:
             ],
             "Lacteos": [
                 "yogurt_griego", "queso_mozzarella", "queso_mozzarella_ensalada",
-                "queso_parmesano", "leche", "mantequilla", "crema_leche",
+                "queso_parmesano", "queso_campesino", "queso_costeno",
+                "queso_doble_crema", "leche", "mantequilla", "crema_leche",
             ],
             "Vegetales": [
-                "tomate", "cebolla", "cebolla_larga", "lechuga", "zanahoria",
-                "pimenton", "calabacin", "zucchini", "repollo", "apio", "ajo",
-                "cilantro", "albahaca", "jengibre",
+                "tomate", "tomates_cherry", "cebolla", "cebolla_larga", "lechuga",
+                "espinacas", "zanahoria", "pimenton", "calabacin", "zucchini",
+                "repollo", "apio", "pepino", "ajo", "cilantro", "albahaca",
+                "jengibre",
             ],
             "Frutas": [
                 "aguacate", "banano", "pina", "papaya", "manzana",

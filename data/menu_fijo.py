@@ -58,7 +58,7 @@ MENU_FIJO = [
     {
         "dia": 1,
         "desayuno": {
-            "nombre": "Yogur griego con Banano y Pina + Café",
+            "nombre": "Yogur griego con Banano y Piña + Café",
             "ingredientes": {
                 "yogurt_griego": {
                                 "cantidad": 66,
@@ -80,13 +80,18 @@ MENU_FIJO = [
                                 "unidad": "g",
                                 "tipo": "peso"
                 },
+                "queso_campesino": {
+                                "cantidad": 30,
+                                "unidad": "g",
+                                "tipo": "peso"
+                },
                 "pan_tajado": {
                                 "cantidad": 30,
                                 "unidad": "g",
                                 "tipo": "peso"
                 },
-                "mantequilla": {
-                                "cantidad": 5,
+                "queso_mozzarella": {
+                                "cantidad": 20,
                                 "unidad": "g",
                                 "tipo": "peso"
                 },
@@ -101,13 +106,13 @@ MENU_FIJO = [
                                 "tipo": "volumen"
                 }
 },
-            "preparacion": ["Servir 33g de yogur griego para cada persona en un bowl.", "Agregar 50g de Banano y 50g de Pina picados.", "Para Jeick: 1 arepa de 100g con 5g de mantequilla.", "Para Melis: 1 tajada de pan de 30g.", "Preparar 2 tazas de Café (250ml c/u) con 15g de Café y leche caliente."],
-            "informacion_nutricional": {"calorias": 480, "proteinas": 18, "carbohidratos": 65, "grasas": 14, "fibra": 4},
+            "preparacion": ["Servir 33g de yogur griego para cada persona en un bowl.", "Agregar 50g de Banano y 50g de Piña picados.", "Para Melissa: 1 arepa de 100g con 30g de queso campesino.", "Para Jeisson: 1 tajada de pan de 30g con 20g de queso mozzarella.", "Preparar 2 tazas de Café (250ml c/u) con 15g de Café y leche caliente."],
+            "informacion_nutricional": {"calorias": 490, "proteinas": 20, "carbohidratos": 65, "grasas": 16, "fibra": 4},
             "tiempo_preparacion": "15 min",
             "dificultad": "Facil",
         },
         "almuerzo": {
-            "nombre": "Carne de res asada + arroz + plátano maduro",
+            "nombre": "Carne de res asada + arroz + ensalada verde",
             "ingredientes": {
                 "carne_res": {
                                 "cantidad": 300,
@@ -119,13 +124,38 @@ MENU_FIJO = [
                                 "unidad": "g",
                                 "tipo": "peso"
                 },
-                "platano_maduro": {
-                                "cantidad": 150,
+                "lechuga": {
+                                "cantidad": 80,
                                 "unidad": "g",
                                 "tipo": "peso"
                 },
-                "aceite_vegetal": {
-                                "cantidad": 25,
+                "espinacas": {
+                                "cantidad": 40,
+                                "unidad": "g",
+                                "tipo": "peso"
+                },
+                "pepino": {
+                                "cantidad": 50,
+                                "unidad": "g",
+                                "tipo": "peso"
+                },
+                "aguacate": {
+                                "cantidad": 80,
+                                "unidad": "g",
+                                "tipo": "peso"
+                },
+                "tomates_cherry": {
+                                "cantidad": 60,
+                                "unidad": "g",
+                                "tipo": "peso"
+                },
+                "aceite_oliva": {
+                                "cantidad": 20,
+                                "unidad": "ml",
+                                "tipo": "volumen"
+                },
+                "limon": {
+                                "cantidad": 10,
                                 "unidad": "ml",
                                 "tipo": "volumen"
                 },
@@ -145,7 +175,7 @@ MENU_FIJO = [
                                 "tipo": "peso"
                 },
                 "pimienta": {
-                                "cantidad": 1,
+                                "cantidad": 2,
                                 "unidad": "g",
                                 "tipo": "peso"
                 },
@@ -155,8 +185,8 @@ MENU_FIJO = [
                                 "tipo": "volumen"
                 }
 },
-            "preparacion": ["Sazonar la carne de res con sal, pimienta y ajo machacado.", "Asar la carne en un sartén con 10ml de aceite vegetal, 5 min por lado.", "En otra olla, sofreír cebolla larga en 15ml de aceite, agregar arroz y agua (160ml). Cocer 15 min.", "Pelar y cortar el plátano maduro en rodajas. Freír en aceite hasta dorar.", "Servir la carne en tiras con el arroz y el plátano maduro."],
-            "informacion_nutricional": {"calorias": 780, "proteinas": 52, "carbohidratos": 85, "grasas": 22, "fibra": 3},
+            "preparacion": ["Sazonar la carne de res con sal, pimienta y ajo machacado.", "Asar la carne en un sartén con 10ml de aceite de oliva, 5 min por lado.", "En otra olla, sofreír cebolla larga en 10ml de aceite de oliva, agregar arroz y agua (160ml). Cocer 15 min.", "Lavar y cortar lechuga y espinacas. Cortar pepino en rodajas, aguacate en cubos y tomates cherry por la mitad.", "Mezclar todos los vegetales. Aliñar con jugo de limón, sal y pimienta.", "Servir la carne en tiras con el arroz y la ensalada verde."],
+            "informacion_nutricional": {"calorias": 760, "proteinas": 50, "carbohidratos": 70, "grasas": 28, "fibra": 8},
             "tiempo_preparacion": "35 min",
             "dificultad": "Media",
         },
@@ -215,11 +245,11 @@ MENU_FIJO = [
             "dificultad": "Facil",
         },
         "resumen_nutricional": {
-            "calorias_totales": 1780,
+            "calorias_totales": 1770,
             "proteinas_totales": 108,
-            "carbohidratos_totales": 195,
-            "grasas_totales": 54,
-            "fibra_total": 10
+            "carbohidratos_totales": 180,
+            "grasas_totales": 62,
+            "fibra_total": 15
 },
     },
     {
@@ -247,13 +277,33 @@ MENU_FIJO = [
                                 "unidad": "g",
                                 "tipo": "peso"
                 },
+                "huevo": {
+                                "cantidad": 50,
+                                "unidad": "g",
+                                "tipo": "peso"
+                },
+                "tomate": {
+                                "cantidad": 30,
+                                "unidad": "g",
+                                "tipo": "peso"
+                },
+                "cebolla_larga": {
+                                "cantidad": 10,
+                                "unidad": "g",
+                                "tipo": "peso"
+                },
+                "aceite_vegetal": {
+                                "cantidad": 5,
+                                "unidad": "ml",
+                                "tipo": "volumen"
+                },
                 "pan_tajado": {
                                 "cantidad": 30,
                                 "unidad": "g",
                                 "tipo": "peso"
                 },
-                "mantequilla": {
-                                "cantidad": 5,
+                "queso_doble_crema": {
+                                "cantidad": 20,
                                 "unidad": "g",
                                 "tipo": "peso"
                 },
@@ -266,10 +316,15 @@ MENU_FIJO = [
                                 "cantidad": 500,
                                 "unidad": "ml",
                                 "tipo": "volumen"
+                },
+                "sal": {
+                                "cantidad": 1,
+                                "unidad": "g",
+                                "tipo": "peso"
                 }
 },
-            "preparacion": ["Servir 33g de yogur griego para cada persona en un bowl.", "Agregar 50g de Banano y 50g de Papaya picados.", "Para Jeick: 1 arepa de 100g con 5g de mantequilla.", "Para Melis: 1 tajada de pan de 30g.", "Preparar 2 tazas de Chocolate (250ml c/u) con 15g de Chocolate y leche caliente."],
-            "informacion_nutricional": {"calorias": 480, "proteinas": 18, "carbohidratos": 65, "grasas": 14, "fibra": 4},
+            "preparacion": ["Servir 33g de yogur griego para cada persona en un bowl.", "Agregar 50g de Banano y 50g de Papaya picados.", "Para Melissa: 1 arepa de 100g con huevo perico (huevo revuelto con tomate, cebolla larga y sal).", "Para Jeisson: 1 tajada de pan de 30g con 20g de queso doble crema.", "Preparar 2 tazas de Chocolate (250ml c/u) con 15g de Chocolate y leche caliente."],
+            "informacion_nutricional": {"calorias": 500, "proteinas": 21, "carbohidratos": 65, "grasas": 18, "fibra": 4},
             "tiempo_preparacion": "15 min",
             "dificultad": "Facil",
         },
@@ -397,10 +452,10 @@ MENU_FIJO = [
             "dificultad": "Media",
         },
         "resumen_nutricional": {
-            "calorias_totales": 1780,
-            "proteinas_totales": 101,
+            "calorias_totales": 1800,
+            "proteinas_totales": 104,
             "carbohidratos_totales": 155,
-            "grasas_totales": 76,
+            "grasas_totales": 80,
             "fibra_total": 11
 },
     },
@@ -429,13 +484,13 @@ MENU_FIJO = [
                                 "unidad": "g",
                                 "tipo": "peso"
                 },
-                "pan_tajado": {
+                "queso_mozzarella": {
                                 "cantidad": 30,
                                 "unidad": "g",
                                 "tipo": "peso"
                 },
-                "mantequilla": {
-                                "cantidad": 5,
+                "pan_tajado": {
+                                "cantidad": 30,
                                 "unidad": "g",
                                 "tipo": "peso"
                 },
@@ -450,8 +505,8 @@ MENU_FIJO = [
                                 "tipo": "volumen"
                 }
 },
-            "preparacion": ["Servir 33g de yogur griego para cada persona en un bowl.", "Agregar 50g de Banano y 50g de Manzana picados.", "Para Jeick: 1 arepa de 100g con 5g de mantequilla.", "Para Melis: 1 tajada de pan de 30g.", "Preparar 2 tazas de Milo (250ml c/u) con 15g de Milo y leche caliente."],
-            "informacion_nutricional": {"calorias": 480, "proteinas": 18, "carbohidratos": 65, "grasas": 14, "fibra": 4},
+            "preparacion": ["Servir 33g de yogur griego para cada persona en un bowl.", "Agregar 50g de Banano y 50g de Manzana picados.", "Para Melissa: 1 arepa de 100g con 30g de queso mozzarella.", "Para Jeisson: 1 tajada de pan de 30g con migote (remojar el pan en el Milo caliente).", "Preparar 2 tazas de Milo (250ml c/u) con 15g de Milo y leche caliente."],
+            "informacion_nutricional": {"calorias": 480, "proteinas": 19, "carbohidratos": 65, "grasas": 15, "fibra": 4},
             "tiempo_preparacion": "15 min",
             "dificultad": "Facil",
         },
@@ -580,9 +635,9 @@ MENU_FIJO = [
         },
         "resumen_nutricional": {
             "calorias_totales": 1710,
-            "proteinas_totales": 98,
+            "proteinas_totales": 99,
             "carbohidratos_totales": 155,
-            "grasas_totales": 71,
+            "grasas_totales": 72,
             "fibra_total": 13
 },
     },
@@ -611,13 +666,18 @@ MENU_FIJO = [
                                 "unidad": "g",
                                 "tipo": "peso"
                 },
+                "queso_costeno": {
+                                "cantidad": 30,
+                                "unidad": "g",
+                                "tipo": "peso"
+                },
                 "pan_tajado": {
                                 "cantidad": 30,
                                 "unidad": "g",
                                 "tipo": "peso"
                 },
-                "mantequilla": {
-                                "cantidad": 5,
+                "queso_campesino": {
+                                "cantidad": 20,
                                 "unidad": "g",
                                 "tipo": "peso"
                 },
@@ -632,13 +692,13 @@ MENU_FIJO = [
                                 "tipo": "volumen"
                 }
 },
-            "preparacion": ["Servir 33g de yogur griego para cada persona en un bowl.", "Agregar 50g de Banano y 50g de Uva picados.", "Para Jeick: 1 arepa de 100g con 5g de mantequilla.", "Para Melis: 1 tajada de pan de 30g.", "Preparar 2 tazas de Café (250ml c/u) con 15g de Café y leche caliente."],
-            "informacion_nutricional": {"calorias": 480, "proteinas": 18, "carbohidratos": 65, "grasas": 14, "fibra": 4},
+            "preparacion": ["Servir 33g de yogur griego para cada persona en un bowl.", "Agregar 50g de Banano y 50g de Uva picados.", "Para Melissa: 1 arepa de 100g con 30g de queso costeño.", "Para Jeisson: 1 tajada de pan de 30g con 20g de queso campesino.", "Preparar 2 tazas de Café (250ml c/u) con 15g de Café y leche caliente."],
+            "informacion_nutricional": {"calorias": 485, "proteinas": 20, "carbohidratos": 65, "grasas": 16, "fibra": 4},
             "tiempo_preparacion": "15 min",
             "dificultad": "Facil",
         },
         "almuerzo": {
-            "nombre": "Hígado encebollado + arroz + plátano maduro",
+            "nombre": "Hígado encebollado + arroz + ensalada de pepino y tomate",
             "ingredientes": {
                 "higado_res": {
                                 "cantidad": 300,
@@ -650,10 +710,20 @@ MENU_FIJO = [
                                 "unidad": "g",
                                 "tipo": "peso"
                 },
-                "platano_maduro": {
-                                "cantidad": 150,
+                "pepino": {
+                                "cantidad": 80,
                                 "unidad": "g",
                                 "tipo": "peso"
+                },
+                "tomate": {
+                                "cantidad": 80,
+                                "unidad": "g",
+                                "tipo": "peso"
+                },
+                "limon": {
+                                "cantidad": 10,
+                                "unidad": "ml",
+                                "tipo": "volumen"
                 },
                 "cebolla": {
                                 "cantidad": 80,
@@ -676,7 +746,7 @@ MENU_FIJO = [
                                 "tipo": "peso"
                 },
                 "sal": {
-                                "cantidad": 4,
+                                "cantidad": 5,
                                 "unidad": "g",
                                 "tipo": "peso"
                 },
@@ -691,8 +761,8 @@ MENU_FIJO = [
                                 "tipo": "volumen"
                 }
 },
-            "preparacion": ["Cortar el hígado en tiras. Sazonar con sal, pimienta, comino y ajo.", "En un sartén con aceite, saltear la cebolla en tiras hasta transparente.", "Agregar el hígado y cocer 5-7 min, moviendo constantemente.", "En otra olla, sofreír arroz con un poco de aceite, agregar agua (160ml) y cocer 15 min.", "Freír el plátano maduro en rodajas.", "Servir el hígado encebollado con arroz y plátano."],
-            "informacion_nutricional": {"calorias": 700, "proteinas": 50, "carbohidratos": 70, "grasas": 20, "fibra": 3},
+            "preparacion": ["Cortar el hígado en tiras. Sazonar con sal, pimienta, comino y ajo.", "En un sartén con aceite, saltear la cebolla en tiras hasta transparente.", "Agregar el hígado y cocer 5-7 min, moviendo constantemente.", "En otra olla, sofreír arroz con un poco de aceite, agregar agua (160ml) y cocer 15 min.", "Cortar pepino y tomate en rodajas. Aliñar con jugo de limón y sal.", "Servir el hígado encebollado con arroz y la ensalada de pepino y tomate."],
+            "informacion_nutricional": {"calorias": 680, "proteinas": 50, "carbohidratos": 60, "grasas": 20, "fibra": 4},
             "tiempo_preparacion": "30 min",
             "dificultad": "Media",
         },
@@ -751,11 +821,11 @@ MENU_FIJO = [
             "dificultad": "Facil",
         },
         "resumen_nutricional": {
-            "calorias_totales": 1700,
-            "proteinas_totales": 102,
-            "carbohidratos_totales": 173,
-            "grasas_totales": 58,
-            "fibra_total": 10
+            "calorias_totales": 1685,
+            "proteinas_totales": 104,
+            "carbohidratos_totales": 163,
+            "grasas_totales": 60,
+            "fibra_total": 11
 },
     },
     {
@@ -783,13 +853,23 @@ MENU_FIJO = [
                                 "unidad": "g",
                                 "tipo": "peso"
                 },
+                "huevo": {
+                                "cantidad": 50,
+                                "unidad": "g",
+                                "tipo": "peso"
+                },
+                "aceite_vegetal": {
+                                "cantidad": 5,
+                                "unidad": "ml",
+                                "tipo": "volumen"
+                },
                 "pan_tajado": {
                                 "cantidad": 30,
                                 "unidad": "g",
                                 "tipo": "peso"
                 },
-                "mantequilla": {
-                                "cantidad": 5,
+                "queso_mozzarella": {
+                                "cantidad": 20,
                                 "unidad": "g",
                                 "tipo": "peso"
                 },
@@ -802,10 +882,15 @@ MENU_FIJO = [
                                 "cantidad": 500,
                                 "unidad": "ml",
                                 "tipo": "volumen"
+                },
+                "sal": {
+                                "cantidad": 1,
+                                "unidad": "g",
+                                "tipo": "peso"
                 }
 },
-            "preparacion": ["Servir 33g de yogur griego para cada persona en un bowl.", "Agregar 50g de Banano y 50g de Mango picados.", "Para Jeick: 1 arepa de 100g con 5g de mantequilla.", "Para Melis: 1 tajada de pan de 30g.", "Preparar 2 tazas de Chocolate (250ml c/u) con 15g de Chocolate y leche caliente."],
-            "informacion_nutricional": {"calorias": 480, "proteinas": 18, "carbohidratos": 65, "grasas": 14, "fibra": 4},
+            "preparacion": ["Servir 33g de yogur griego para cada persona en un bowl.", "Agregar 50g de Banano y 50g de Mango picados.", "Para Melissa: 1 arepa de 100g con huevo revuelto (batir el huevo con sal, cocer en sartén con aceite).", "Para Jeisson: 1 tajada de pan de 30g con 20g de queso mozzarella.", "Preparar 2 tazas de Chocolate (250ml c/u) con 15g de Chocolate y leche caliente."],
+            "informacion_nutricional": {"calorias": 495, "proteinas": 21, "carbohidratos": 65, "grasas": 18, "fibra": 4},
             "tiempo_preparacion": "15 min",
             "dificultad": "Facil",
         },
@@ -878,10 +963,10 @@ MENU_FIJO = [
             "dificultad": "Facil",
         },
         "resumen_nutricional": {
-            "calorias_totales": 1650,
-            "proteinas_totales": 78,
+            "calorias_totales": 1665,
+            "proteinas_totales": 81,
             "carbohidratos_totales": 155,
-            "grasas_totales": 72,
+            "grasas_totales": 76,
             "fibra_total": 11
 },
     },
@@ -1030,7 +1115,7 @@ MENU_FIJO = [
     {
         "dia": 7,
         "desayuno": {
-            "nombre": "Yogur griego con Pina y Manzana + Café",
+            "nombre": "Yogur griego con Piña y Manzana + Café",
             "ingredientes": {
                 "yogurt_griego": {
                                 "cantidad": 66,
@@ -1052,13 +1137,13 @@ MENU_FIJO = [
                                 "unidad": "g",
                                 "tipo": "peso"
                 },
-                "pan_tajado": {
+                "queso_doble_crema": {
                                 "cantidad": 30,
                                 "unidad": "g",
                                 "tipo": "peso"
                 },
-                "mantequilla": {
-                                "cantidad": 5,
+                "pan_tajado": {
+                                "cantidad": 30,
                                 "unidad": "g",
                                 "tipo": "peso"
                 },
@@ -1073,13 +1158,13 @@ MENU_FIJO = [
                                 "tipo": "volumen"
                 }
 },
-            "preparacion": ["Servir 33g de yogur griego para cada persona en un bowl.", "Agregar 50g de Pina y 50g de Manzana picados.", "Para Jeick: 1 arepa de 100g con 5g de mantequilla.", "Para Melis: 1 tajada de pan de 30g.", "Preparar 2 tazas de Café (250ml c/u) con 15g de Café y leche caliente."],
-            "informacion_nutricional": {"calorias": 480, "proteinas": 18, "carbohidratos": 65, "grasas": 14, "fibra": 4},
+            "preparacion": ["Servir 33g de yogur griego para cada persona en un bowl.", "Agregar 50g de Piña y 50g de Manzana picados.", "Para Melissa: 1 arepa de 100g con 30g de queso doble crema.", "Para Jeisson: 1 tajada de pan de 30g con migote (remojar el pan en el Café caliente).", "Preparar 2 tazas de Café (250ml c/u) con 15g de Café y leche caliente."],
+            "informacion_nutricional": {"calorias": 480, "proteinas": 19, "carbohidratos": 65, "grasas": 15, "fibra": 4},
             "tiempo_preparacion": "15 min",
             "dificultad": "Facil",
         },
         "almuerzo": {
-            "nombre": "Arroz con pollo con zanahoria, pimentón y trozos de pechuga",
+            "nombre": "Arroz con pollo y verduras",
             "ingredientes": {
                 "arroz": {
                                 "cantidad": 100,
@@ -1203,16 +1288,16 @@ MENU_FIJO = [
         },
         "resumen_nutricional": {
             "calorias_totales": 1810,
-            "proteinas_totales": 104,
+            "proteinas_totales": 105,
             "carbohidratos_totales": 177,
-            "grasas_totales": 64,
+            "grasas_totales": 65,
             "fibra_total": 11
 },
     },
     {
         "dia": 8,
         "desayuno": {
-            "nombre": "Yogur griego con Pina y Uva + Chocolate",
+            "nombre": "Yogur griego con Piña y Uva + Chocolate",
             "ingredientes": {
                 "yogurt_griego": {
                                 "cantidad": 66,
@@ -1234,13 +1319,18 @@ MENU_FIJO = [
                                 "unidad": "g",
                                 "tipo": "peso"
                 },
+                "queso_mozzarella": {
+                                "cantidad": 30,
+                                "unidad": "g",
+                                "tipo": "peso"
+                },
                 "pan_tajado": {
                                 "cantidad": 30,
                                 "unidad": "g",
                                 "tipo": "peso"
                 },
-                "mantequilla": {
-                                "cantidad": 5,
+                "queso_costeno": {
+                                "cantidad": 20,
                                 "unidad": "g",
                                 "tipo": "peso"
                 },
@@ -1255,8 +1345,8 @@ MENU_FIJO = [
                                 "tipo": "volumen"
                 }
 },
-            "preparacion": ["Servir 33g de yogur griego para cada persona en un bowl.", "Agregar 50g de Pina y 50g de Uva picados.", "Para Jeick: 1 arepa de 100g con 5g de mantequilla.", "Para Melis: 1 tajada de pan de 30g.", "Preparar 2 tazas de Chocolate (250ml c/u) con 15g de Chocolate y leche caliente."],
-            "informacion_nutricional": {"calorias": 480, "proteinas": 18, "carbohidratos": 65, "grasas": 14, "fibra": 4},
+            "preparacion": ["Servir 33g de yogur griego para cada persona en un bowl.", "Agregar 50g de Piña y 50g de Uva picados.", "Para Melissa: 1 arepa de 100g con 30g de queso mozzarella.", "Para Jeisson: 1 tajada de pan de 30g con 20g de queso costeño.", "Preparar 2 tazas de Chocolate (250ml c/u) con 15g de Chocolate y leche caliente."],
+            "informacion_nutricional": {"calorias": 490, "proteinas": 20, "carbohidratos": 65, "grasas": 17, "fibra": 4},
             "tiempo_preparacion": "15 min",
             "dificultad": "Facil",
         },
@@ -1349,17 +1439,17 @@ MENU_FIJO = [
             "dificultad": "Media",
         },
         "resumen_nutricional": {
-            "calorias_totales": 1680,
-            "proteinas_totales": 88,
+            "calorias_totales": 1690,
+            "proteinas_totales": 90,
             "carbohidratos_totales": 135,
-            "grasas_totales": 82,
+            "grasas_totales": 85,
             "fibra_total": 12
 },
     },
     {
         "dia": 9,
         "desayuno": {
-            "nombre": "Yogur griego con Pina y Mango + Milo",
+            "nombre": "Yogur griego con Piña y Mango + Milo",
             "ingredientes": {
                 "yogurt_griego": {
                                 "cantidad": 66,
@@ -1381,13 +1471,23 @@ MENU_FIJO = [
                                 "unidad": "g",
                                 "tipo": "peso"
                 },
+                "huevo": {
+                                "cantidad": 50,
+                                "unidad": "g",
+                                "tipo": "peso"
+                },
+                "aceite_vegetal": {
+                                "cantidad": 5,
+                                "unidad": "ml",
+                                "tipo": "volumen"
+                },
                 "pan_tajado": {
                                 "cantidad": 30,
                                 "unidad": "g",
                                 "tipo": "peso"
                 },
-                "mantequilla": {
-                                "cantidad": 5,
+                "queso_campesino": {
+                                "cantidad": 20,
                                 "unidad": "g",
                                 "tipo": "peso"
                 },
@@ -1400,10 +1500,15 @@ MENU_FIJO = [
                                 "cantidad": 500,
                                 "unidad": "ml",
                                 "tipo": "volumen"
+                },
+                "sal": {
+                                "cantidad": 1,
+                                "unidad": "g",
+                                "tipo": "peso"
                 }
 },
-            "preparacion": ["Servir 33g de yogur griego para cada persona en un bowl.", "Agregar 50g de Pina y 50g de Mango picados.", "Para Jeick: 1 arepa de 100g con 5g de mantequilla.", "Para Melis: 1 tajada de pan de 30g.", "Preparar 2 tazas de Milo (250ml c/u) con 15g de Milo y leche caliente."],
-            "informacion_nutricional": {"calorias": 480, "proteinas": 18, "carbohidratos": 65, "grasas": 14, "fibra": 4},
+            "preparacion": ["Servir 33g de yogur griego para cada persona en un bowl.", "Agregar 50g de Piña y 50g de Mango picados.", "Para Melissa: 1 arepa de 100g con huevo frito (freír el huevo en sartén con aceite y sal).", "Para Jeisson: 1 tajada de pan de 30g con 20g de queso campesino.", "Preparar 2 tazas de Milo (250ml c/u) con 15g de Milo y leche caliente."],
+            "informacion_nutricional": {"calorias": 495, "proteinas": 21, "carbohidratos": 65, "grasas": 18, "fibra": 4},
             "tiempo_preparacion": "15 min",
             "dificultad": "Facil",
         },
@@ -1501,10 +1606,10 @@ MENU_FIJO = [
             "dificultad": "Facil",
         },
         "resumen_nutricional": {
-            "calorias_totales": 1720,
-            "proteinas_totales": 87,
+            "calorias_totales": 1735,
+            "proteinas_totales": 90,
             "carbohidratos_totales": 155,
-            "grasas_totales": 76,
+            "grasas_totales": 80,
             "fibra_total": 11
 },
     },
@@ -1533,13 +1638,13 @@ MENU_FIJO = [
                                 "unidad": "g",
                                 "tipo": "peso"
                 },
-                "pan_tajado": {
+                "queso_costeno": {
                                 "cantidad": 30,
                                 "unidad": "g",
                                 "tipo": "peso"
                 },
-                "mantequilla": {
-                                "cantidad": 5,
+                "pan_tajado": {
+                                "cantidad": 30,
                                 "unidad": "g",
                                 "tipo": "peso"
                 },
@@ -1554,13 +1659,13 @@ MENU_FIJO = [
                                 "tipo": "volumen"
                 }
 },
-            "preparacion": ["Servir 33g de yogur griego para cada persona en un bowl.", "Agregar 50g de Papaya y 50g de Manzana picados.", "Para Jeick: 1 arepa de 100g con 5g de mantequilla.", "Para Melis: 1 tajada de pan de 30g.", "Preparar 2 tazas de Café (250ml c/u) con 15g de Café y leche caliente."],
-            "informacion_nutricional": {"calorias": 480, "proteinas": 18, "carbohidratos": 65, "grasas": 14, "fibra": 4},
+            "preparacion": ["Servir 33g de yogur griego para cada persona en un bowl.", "Agregar 50g de Papaya y 50g de Manzana picados.", "Para Melissa: 1 arepa de 100g con 30g de queso costeño.", "Para Jeisson: 1 tajada de pan de 30g con migote (remojar el pan en el Café caliente).", "Preparar 2 tazas de Café (250ml c/u) con 15g de Café y leche caliente."],
+            "informacion_nutricional": {"calorias": 480, "proteinas": 19, "carbohidratos": 65, "grasas": 15, "fibra": 4},
             "tiempo_preparacion": "15 min",
             "dificultad": "Facil",
         },
         "almuerzo": {
-            "nombre": "Pasta larga con carne desmechada, pimentón y queso",
+            "nombre": "Pasta larga con carne desmechada y pimentón",
             "ingredientes": {
                 "pasta_larga": {
                                 "cantidad": 120,
@@ -1574,11 +1679,6 @@ MENU_FIJO = [
                 },
                 "pimenton": {
                                 "cantidad": 50,
-                                "unidad": "g",
-                                "tipo": "peso"
-                },
-                "queso_mozzarella": {
-                                "cantidad": 30,
                                 "unidad": "g",
                                 "tipo": "peso"
                 },
@@ -1613,8 +1713,8 @@ MENU_FIJO = [
                                 "tipo": "peso"
                 }
 },
-            "preparacion": ["Cocer la pasta en agua con sal según instrucciones. Escurrir.", "Sofreír cebolla y ajo en aceite. Agregar pimentón en tiras.", "Añadir la carne desmechada y la pasta de tomate. Cocer 5 min.", "Mezclar con la pasta cocida. Agregar orégano y queso rallado.", "Servir caliente."],
-            "informacion_nutricional": {"calorias": 680, "proteinas": 45, "carbohidratos": 65, "grasas": 22, "fibra": 4},
+            "preparacion": ["Cocer la pasta en agua con sal según instrucciones. Escurrir.", "Sofreír cebolla y ajo en aceite. Agregar pimentón en tiras.", "Añadir la carne desmechada y la pasta de tomate. Cocer 5 min.", "Mezclar con la pasta cocida. Agregar orégano.", "Servir caliente."],
+            "informacion_nutricional": {"calorias": 660, "proteinas": 44, "carbohidratos": 63, "grasas": 20, "fibra": 4},
             "tiempo_preparacion": "30 min",
             "dificultad": "Media",
         },
@@ -1648,10 +1748,10 @@ MENU_FIJO = [
             "dificultad": "Facil",
         },
         "resumen_nutricional": {
-            "calorias_totales": 1640,
+            "calorias_totales": 1620,
             "proteinas_totales": 81,
-            "carbohidratos_totales": 175,
-            "grasas_totales": 62,
+            "carbohidratos_totales": 173,
+            "grasas_totales": 61,
             "fibra_total": 10
 },
     },
@@ -1680,13 +1780,18 @@ MENU_FIJO = [
                                 "unidad": "g",
                                 "tipo": "peso"
                 },
+                "queso_mozzarella": {
+                                "cantidad": 30,
+                                "unidad": "g",
+                                "tipo": "peso"
+                },
                 "pan_tajado": {
                                 "cantidad": 30,
                                 "unidad": "g",
                                 "tipo": "peso"
                 },
-                "mantequilla": {
-                                "cantidad": 5,
+                "queso_doble_crema": {
+                                "cantidad": 20,
                                 "unidad": "g",
                                 "tipo": "peso"
                 },
@@ -1701,8 +1806,8 @@ MENU_FIJO = [
                                 "tipo": "volumen"
                 }
 },
-            "preparacion": ["Servir 33g de yogur griego para cada persona en un bowl.", "Agregar 50g de Papaya y 50g de Uva picados.", "Para Jeick: 1 arepa de 100g con 5g de mantequilla.", "Para Melis: 1 tajada de pan de 30g.", "Preparar 2 tazas de Chocolate (250ml c/u) con 15g de Chocolate y leche caliente."],
-            "informacion_nutricional": {"calorias": 480, "proteinas": 18, "carbohidratos": 65, "grasas": 14, "fibra": 4},
+            "preparacion": ["Servir 33g de yogur griego para cada persona en un bowl.", "Agregar 50g de Papaya y 50g de Uva picados.", "Para Melissa: 1 arepa de 100g con 30g de queso mozzarella.", "Para Jeisson: 1 tajada de pan de 30g con 20g de queso doble crema.", "Preparar 2 tazas de Chocolate (250ml c/u) con 15g de Chocolate y leche caliente."],
+            "informacion_nutricional": {"calorias": 490, "proteinas": 20, "carbohidratos": 65, "grasas": 17, "fibra": 4},
             "tiempo_preparacion": "15 min",
             "dificultad": "Facil",
         },
@@ -1810,10 +1915,10 @@ MENU_FIJO = [
             "dificultad": "Facil",
         },
         "resumen_nutricional": {
-            "calorias_totales": 1740,
-            "proteinas_totales": 82,
+            "calorias_totales": 1750,
+            "proteinas_totales": 84,
             "carbohidratos_totales": 153,
-            "grasas_totales": 87,
+            "grasas_totales": 90,
             "fibra_total": 13
 },
     },
@@ -1842,13 +1947,33 @@ MENU_FIJO = [
                                 "unidad": "g",
                                 "tipo": "peso"
                 },
+                "huevo": {
+                                "cantidad": 50,
+                                "unidad": "g",
+                                "tipo": "peso"
+                },
+                "tomate": {
+                                "cantidad": 30,
+                                "unidad": "g",
+                                "tipo": "peso"
+                },
+                "cebolla_larga": {
+                                "cantidad": 10,
+                                "unidad": "g",
+                                "tipo": "peso"
+                },
+                "aceite_vegetal": {
+                                "cantidad": 5,
+                                "unidad": "ml",
+                                "tipo": "volumen"
+                },
                 "pan_tajado": {
                                 "cantidad": 30,
                                 "unidad": "g",
                                 "tipo": "peso"
                 },
-                "mantequilla": {
-                                "cantidad": 5,
+                "queso_campesino": {
+                                "cantidad": 20,
                                 "unidad": "g",
                                 "tipo": "peso"
                 },
@@ -1861,10 +1986,15 @@ MENU_FIJO = [
                                 "cantidad": 500,
                                 "unidad": "ml",
                                 "tipo": "volumen"
+                },
+                "sal": {
+                                "cantidad": 1,
+                                "unidad": "g",
+                                "tipo": "peso"
                 }
 },
-            "preparacion": ["Servir 33g de yogur griego para cada persona en un bowl.", "Agregar 50g de Papaya y 50g de Mango picados.", "Para Jeick: 1 arepa de 100g con 5g de mantequilla.", "Para Melis: 1 tajada de pan de 30g.", "Preparar 2 tazas de Milo (250ml c/u) con 15g de Milo y leche caliente."],
-            "informacion_nutricional": {"calorias": 480, "proteinas": 18, "carbohidratos": 65, "grasas": 14, "fibra": 4},
+            "preparacion": ["Servir 33g de yogur griego para cada persona en un bowl.", "Agregar 50g de Papaya y 50g de Mango picados.", "Para Melissa: 1 arepa de 100g con huevo perico (huevo revuelto con tomate, cebolla larga y sal).", "Para Jeisson: 1 tajada de pan de 30g con 20g de queso campesino.", "Preparar 2 tazas de Milo (250ml c/u) con 15g de Milo y leche caliente."],
+            "informacion_nutricional": {"calorias": 500, "proteinas": 21, "carbohidratos": 65, "grasas": 18, "fibra": 4},
             "tiempo_preparacion": "15 min",
             "dificultad": "Facil",
         },
@@ -1982,10 +2112,10 @@ MENU_FIJO = [
             "dificultad": "Media",
         },
         "resumen_nutricional": {
-            "calorias_totales": 1650,
-            "proteinas_totales": 87,
+            "calorias_totales": 1670,
+            "proteinas_totales": 90,
             "carbohidratos_totales": 170,
-            "grasas_totales": 60,
+            "grasas_totales": 64,
             "fibra_total": 9
 },
     },
@@ -2191,13 +2321,13 @@ MENU_FIJO = [
                                 "unidad": "g",
                                 "tipo": "peso"
                 },
-                "pan_tajado": {
+                "queso_costeno": {
                                 "cantidad": 30,
                                 "unidad": "g",
                                 "tipo": "peso"
                 },
-                "mantequilla": {
-                                "cantidad": 5,
+                "pan_tajado": {
+                                "cantidad": 30,
                                 "unidad": "g",
                                 "tipo": "peso"
                 },
@@ -2212,8 +2342,8 @@ MENU_FIJO = [
                                 "tipo": "volumen"
                 }
 },
-            "preparacion": ["Servir 33g de yogur griego para cada persona en un bowl.", "Agregar 50g de Manzana y 50g de Mango picados.", "Para Jeick: 1 arepa de 100g con 5g de mantequilla.", "Para Melis: 1 tajada de pan de 30g.", "Preparar 2 tazas de Chocolate (250ml c/u) con 15g de Chocolate y leche caliente."],
-            "informacion_nutricional": {"calorias": 480, "proteinas": 18, "carbohidratos": 65, "grasas": 14, "fibra": 4},
+            "preparacion": ["Servir 33g de yogur griego para cada persona en un bowl.", "Agregar 50g de Manzana y 50g de Mango picados.", "Para Melissa: 1 arepa de 100g con 30g de queso costeño.", "Para Jeisson: 1 tajada de pan de 30g con migote (remojar el pan en el Chocolate caliente).", "Preparar 2 tazas de Chocolate (250ml c/u) con 15g de Chocolate y leche caliente."],
+            "informacion_nutricional": {"calorias": 480, "proteinas": 19, "carbohidratos": 65, "grasas": 15, "fibra": 4},
             "tiempo_preparacion": "15 min",
             "dificultad": "Facil",
         },
@@ -2317,9 +2447,9 @@ MENU_FIJO = [
         },
         "resumen_nutricional": {
             "calorias_totales": 1740,
-            "proteinas_totales": 100,
+            "proteinas_totales": 101,
             "carbohidratos_totales": 140,
-            "grasas_totales": 81,
+            "grasas_totales": 82,
             "fibra_total": 10
 },
     },
@@ -2348,13 +2478,18 @@ MENU_FIJO = [
                                 "unidad": "g",
                                 "tipo": "peso"
                 },
+                "queso_campesino": {
+                                "cantidad": 30,
+                                "unidad": "g",
+                                "tipo": "peso"
+                },
                 "pan_tajado": {
                                 "cantidad": 30,
                                 "unidad": "g",
                                 "tipo": "peso"
                 },
-                "mantequilla": {
-                                "cantidad": 5,
+                "queso_mozzarella": {
+                                "cantidad": 20,
                                 "unidad": "g",
                                 "tipo": "peso"
                 },
@@ -2369,8 +2504,8 @@ MENU_FIJO = [
                                 "tipo": "volumen"
                 }
 },
-            "preparacion": ["Servir 33g de yogur griego para cada persona en un bowl.", "Agregar 50g de Uva y 50g de Mango picados.", "Para Jeick: 1 arepa de 100g con 5g de mantequilla.", "Para Melis: 1 tajada de pan de 30g.", "Preparar 2 tazas de Milo (250ml c/u) con 15g de Milo y leche caliente."],
-            "informacion_nutricional": {"calorias": 480, "proteinas": 18, "carbohidratos": 65, "grasas": 14, "fibra": 4},
+            "preparacion": ["Servir 33g de yogur griego para cada persona en un bowl.", "Agregar 50g de Uva y 50g de Mango picados.", "Para Melissa: 1 arepa de 100g con 30g de queso campesino.", "Para Jeisson: 1 tajada de pan de 30g con 20g de queso mozzarella.", "Preparar 2 tazas de Milo (250ml c/u) con 15g de Milo y leche caliente."],
+            "informacion_nutricional": {"calorias": 490, "proteinas": 20, "carbohidratos": 65, "grasas": 16, "fibra": 4},
             "tiempo_preparacion": "15 min",
             "dificultad": "Facil",
         },
@@ -2447,16 +2582,16 @@ MENU_FIJO = [
                                 "tipo": "volumen"
                 }
 },
-            "preparacion": ["Cortar el queso en tiras o cubos pequeños.", "Rellenar los discos de masa con el queso. Cerrar y sellar los bordes.", "Freír las empanadas en aceite caliente hasta dorar por ambos lados.", "Escurrir en papel absorbente y servir calientes."],
+            "preparacion": ["Las empanadas de queso son compradas ya listas para asar.", "Calentar el horno o freidora de aire según las instrucciones del paquete.", "Colocar las empanadas en la bandeja.", "Cocinar hasta que estén doradas y el queso derretido.", "Servir calientes."],
             "informacion_nutricional": {"calorias": 560, "proteinas": 22, "carbohidratos": 35, "grasas": 36, "fibra": 1},
             "tiempo_preparacion": "20 min",
             "dificultad": "Facil",
         },
         "resumen_nutricional": {
-            "calorias_totales": 1720,
-            "proteinas_totales": 82,
+            "calorias_totales": 1730,
+            "proteinas_totales": 84,
             "carbohidratos_totales": 155,
-            "grasas_totales": 78,
+            "grasas_totales": 80,
             "fibra_total": 9
 },
     },
